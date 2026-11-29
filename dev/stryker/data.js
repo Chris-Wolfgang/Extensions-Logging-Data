@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795357820626,
+  "lastUpdate": 1795933464682,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "Mutation score": [
@@ -188,6 +188,38 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/658596d63611ab3bb4f4fc4114e4ef9021aed263"
         },
         "date": 1795357816686,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.Logging.Data.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "1c921c1fba078450661395841572736e5cbcfd58",
+          "message": "build(scripts): build-pr.ps1 Stage 2 runs net11.0 tests too (#366, 4/4) (#437)\n\nThe local mirror of pr.yaml Stage 2 picks test TFMs from an explicit\nalternation that stopped at 10\\.0, so net11.0 tests were silently skipped\nby the local gate. It gains 11\\.0, as in repo-template.\n\nCloses #366\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T15:22:18Z",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/1c921c1fba078450661395841572736e5cbcfd58"
+        },
+        "date": 1795933460809,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
