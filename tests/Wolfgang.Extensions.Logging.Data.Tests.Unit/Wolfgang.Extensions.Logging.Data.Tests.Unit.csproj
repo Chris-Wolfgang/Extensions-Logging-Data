@@ -10,12 +10,16 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="10.1.1" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <!-- Microsoft.NET.Test.Sdk 18.x fails the build on net5.0-net7.0 ("doesn't support"), so
+         those slots stay on 17.13.0. The exact [x] pin keeps Dependabot from moving it; it
+         ignores allowedVersions, which is not a NuGet attribute. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Condition="'$(TargetFramework)' == 'net5.0' or '$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == 'net7.0'" Version="[17.13.0]" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Condition="!('$(TargetFramework)' == 'net5.0' or '$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == 'net7.0')" Version="18.12.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <!-- xunit.runner.visualstudio, split by target-framework slot: 3.x on net8.0+ (it runs
          xunit v2 tests); 2.8.2 capped below 3.0 on the older slots, because runner 3.x drops
-         those frameworks and the cap keeps Dependabot from moving them. -->
-    <PackageReference Include="xunit.runner.visualstudio" Condition="'$(TargetFramework)' != 'net5.0' and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))" Version="2.8.2" allowedVersions="(,3.0.0)" />
+         those frameworks and the exact [2.8.2] pin keeps Dependabot from moving them. -->
+    <PackageReference Include="xunit.runner.visualstudio" Condition="'$(TargetFramework)' != 'net5.0' and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))" Version="[2.8.2]" />
     <PackageReference Include="xunit.runner.visualstudio" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))" Version="3.0.1" />
     <!-- Microsoft.Extensions.Logging.Abstractions comes transitively from the
          src project's ProjectReference below — do NOT re-pin it here. An
@@ -35,8 +39,8 @@
   <ItemGroup Condition="'$(TargetFramework)' == 'net5.0'">
     <!-- xunit.runner.visualstudio 2.5+ dropped netcoreapp3.1 and net5.0: the adapter loads
          nothing and `dotnet test` reports "No test is available" while exiting 0. 2.4.5 is the
-         last runner that executes these slots; the cap keeps Dependabot from moving it. -->
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5" allowedVersions="(,2.5.0)">
+         last runner that executes these slots; the exact [2.4.5] pin keeps Dependabot from moving it. -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="[2.4.5]">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
