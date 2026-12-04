@@ -16,6 +16,12 @@ namespace Wolfgang.Extensions.Logging.Data.Tests.Docs;
 /// </summary>
 public class DocExampleCompilationTests
 {
+    // Every regex here scans trusted, repo-local text; the timeout only bounds a pathological
+    // backtrack so a bad pattern fails the test instead of hanging it (MA0009).
+    private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(5);
+
+
+
     private static readonly (string Name, string Declaration)[] AmbientCandidates =
     {
         ("logger", "Microsoft.Extensions.Logging.ILogger logger = null!;"),
@@ -108,13 +114,13 @@ public class DocExampleCompilationTests
     private static string BuildProgram(string snippet)
     {
         var declared = new HashSet<string>(
-            Regex.Matches(snippet, @"\b(?:using\s+)?var\s+(\w+)\s*=")
-                 .Select(m => m.Groups[1].Value));
+            Regex.Matches(snippet, @"\b(?:using\s+)?var\s+(?<name>\w+)\s*=", RegexOptions.ExplicitCapture, RegexTimeout)
+                 .Select(m => m.Groups["name"].Value));
 
         var ambient = new StringBuilder();
         foreach (var (name, declaration) in AmbientCandidates)
         {
-            var usesIt = Regex.IsMatch(snippet, $@"\b{name}\b");
+            var usesIt = Regex.IsMatch(snippet, $@"\b{name}\b", RegexOptions.None, RegexTimeout);
             if (usesIt && !declared.Contains(name))
             {
                 ambient.Append("        ").Append(declaration).Append('\n');
@@ -140,7 +146,7 @@ public class DocExampleCompilationTests
     private static IEnumerable<string> ExtractCodeBlocks(string fileText)
     {
         // Match a <code> ... </code> region inside a run of `///` comment lines.
-        foreach (Match m in Regex.Matches(fileText, @"///\s*<code>\s*\r?\n(?<body>.*?)///\s*</code>", RegexOptions.Singleline))
+        foreach (Match m in Regex.Matches(fileText, @"///\s*<code>\s*\r?\n(?<body>.*?)///\s*</code>", RegexOptions.Singleline, RegexTimeout))
         {
             var body = m.Groups["body"].Value;
             var lines = body.Split('\n')
