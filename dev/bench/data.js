@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795879518676,
+  "lastUpdate": 1796409951131,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "BenchmarkDotNet": [
@@ -2340,6 +2340,90 @@ window.BENCHMARK_DATA = {
             "value": 3283.06573232015,
             "unit": "ns",
             "range": "± 23.314745351071092"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3d9609fef3dd5563bb43b14e3726d4a2405ec2af",
+          "message": "test(docs): split paths on a separator-array field (InspectCode S3220) (#454)\n\nIsUnderBuildOutput passed the two separator chars as params arguments,\nwhich resolves ambiguously between String.Split's params overloads\n(S3220). An inline array trips S3878 instead, so the separators move to a\nstatic readonly field. Clears code-scanning alert 275.\n\nCloses #447\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-04T13:42:50-05:00",
+          "tree_id": "9463f86424146aa1a9f0270edf73ab30960974a6",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/3d9609fef3dd5563bb43b14e3726d4a2405ec2af"
+        },
+        "date": 1796409949617,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger",
+            "value": 280.92618290583295,
+            "unit": "ns",
+            "range": "± 8.537644906839665"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger_NoExclusions",
+            "value": 207.9174598058065,
+            "unit": "ns",
+            "range": "± 1.1846215196281218"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger",
+            "value": 359.87957461675006,
+            "unit": "ns",
+            "range": "± 3.417771612041344"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger_NoExclusions",
+            "value": 298.19551134109497,
+            "unit": "ns",
+            "range": "± 1.1022689716111036"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_EnabledLogger",
+            "value": 374.97093375523883,
+            "unit": "ns",
+            "range": "± 4.411559235141813"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_DisabledLogger_FastPath",
+            "value": 0.0016711770246426265,
+            "unit": "ns",
+            "range": "± 0.0019398464766275116"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_DisabledLogger_FastPath",
+            "value": 79.20464464028676,
+            "unit": "ns",
+            "range": "± 2.091348031865452"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_DisabledLogger_FastPath",
+            "value": 0.002293365697065989,
+            "unit": "ns",
+            "range": "± 0.003972225907653908"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_FullWork",
+            "value": 2210.163505554199,
+            "unit": "ns",
+            "range": "± 124.67413060162852"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_ExplicitDebugLevel",
+            "value": 2217.121196746826,
+            "unit": "ns",
+            "range": "± 36.944842369682924"
           }
         ]
       }
