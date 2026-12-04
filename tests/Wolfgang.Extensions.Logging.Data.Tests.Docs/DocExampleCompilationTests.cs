@@ -22,6 +22,12 @@ public class DocExampleCompilationTests
 
 
 
+    // A field rather than two params arguments: passing the chars directly resolves ambiguously
+    // between the params overloads (S3220), and an inline array trips S3878.
+    private static readonly char[] PathSeparators = { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar };
+
+
+
     private static readonly (string Name, string Declaration)[] AmbientCandidates =
     {
         ("logger", "Microsoft.Extensions.Logging.ILogger logger = null!;"),
@@ -178,7 +184,7 @@ public class DocExampleCompilationTests
 
     private static bool IsUnderBuildOutput(string path)
     {
-        var parts = path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var parts = path.Split(PathSeparators);
         return parts.Any(p => string.Equals(p, "bin", StringComparison.OrdinalIgnoreCase)
                            || string.Equals(p, "obj", StringComparison.OrdinalIgnoreCase));
     }
