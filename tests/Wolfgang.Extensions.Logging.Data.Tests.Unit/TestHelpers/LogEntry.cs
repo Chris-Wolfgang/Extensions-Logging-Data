@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Extensions.Logging;
 
 namespace Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers;
@@ -39,15 +40,9 @@ internal sealed class LogEntry
             return null;
         }
 
-        foreach (var kvp in Values)
-        {
-            if (string.Equals(kvp.Key, name, StringComparison.Ordinal))
-            {
-                return kvp.Value;
-            }
-        }
-
-        return null;
+        return Values
+            .FirstOrDefault(kvp => string.Equals(kvp.Key, name, StringComparison.Ordinal))
+            .Value;
     }
 
     /// <summary>
@@ -64,14 +59,7 @@ internal sealed class LogEntry
             return false;
         }
 
-        foreach (var kvp in Values)
-        {
-            if (string.Equals(kvp.Key, name, StringComparison.Ordinal))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return Values
+            .Any(kvp => string.Equals(kvp.Key, name, StringComparison.Ordinal));
     }
 }

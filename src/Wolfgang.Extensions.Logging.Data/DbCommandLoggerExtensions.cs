@@ -529,12 +529,9 @@ public static class DbCommandLoggerExtensions
     private static List<string>? BuildExcludedNames(IEnumerable<string> excludedParameterNames)
     {
         List<string>? excluded = null;
-        foreach (var name in excludedParameterNames)
+        foreach (var name in excludedParameterNames.Where(static n => n is not null))
         {
-            if (name is not null)
-            {
-                (excluded ??= new List<string>()).Add(NormalizeParameterName(name));
-            }
+            (excluded ??= new List<string>()).Add(NormalizeParameterName(name));
         }
 
         return excluded;
