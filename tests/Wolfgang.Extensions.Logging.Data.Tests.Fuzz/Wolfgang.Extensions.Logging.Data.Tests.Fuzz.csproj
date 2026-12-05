@@ -16,7 +16,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <!-- net8.0+ only, so the 4.x runner (it runs xunit v2 tests) with no cap. -->
-    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
     <!-- Microsoft.Extensions.Logging.Abstractions comes transitively from the src project;
          do NOT re-pin it here (an explicit version NU1605-downgrades when src moves). -->
   </ItemGroup>
