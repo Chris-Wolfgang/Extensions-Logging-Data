@@ -20,7 +20,7 @@
          xunit v2 tests); 2.8.2 capped below 3.0 on the older slots, because runner 3.x drops
          those frameworks and the exact [2.8.2] pin keeps Dependabot from moving them. -->
     <PackageReference Include="xunit.runner.visualstudio" Condition="'$(TargetFramework)' != 'net5.0' and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))" Version="[2.8.2]" />
-    <PackageReference Include="xunit.runner.visualstudio" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))" Version="4.0.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))" Version="4.0.2" />
     <!-- Microsoft.Extensions.Logging.Abstractions comes transitively from the
          src project's ProjectReference below — do NOT re-pin it here. An
          explicit version here NU1605-downgrades every time src's floor moves
