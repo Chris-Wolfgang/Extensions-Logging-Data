@@ -202,6 +202,37 @@ public class DbCommandLoggerExtensions_LogDbCommandTests
 
 
     [Fact]
+    public void LogDbCommand_when_parameters_are_unnamed_logs_each_by_its_position()
+    {
+        var logger = new RecordingLogger();
+        var command = new FakeDbCommand { CommandText = "INSERT INTO t VALUES (?, ?, ?)" };
+        command.AddParameter(string.Empty, 1);
+        command.AddParameter(string.Empty, "two");
+        command.AddParameter(string.Empty, 3.5);
+
+        logger.LogDbCommand(command);
+
+        Assert.Equal("{?1=1, ?2=two, ?3=3.5}", Assert.Single(logger.Entries).GetValue("Parameters"));
+    }
+
+
+
+    [Fact]
+    public void LogDbCommand_when_named_and_unnamed_parameters_are_mixed_keys_the_unnamed_one_by_its_position()
+    {
+        var logger = new RecordingLogger();
+        var command = new FakeDbCommand { CommandText = "SELECT @id, ?" };
+        command.AddParameter("@id", 1);
+        command.AddParameter(null!, 2);
+
+        logger.LogDbCommand(command, new[] { "2" });
+
+        Assert.Equal("{@id=1, ?2=***}", Assert.Single(logger.Entries).GetValue("Parameters"));
+    }
+
+
+
+    [Fact]
     public void LogDbCommand_when_excludedParameterNames_contains_null_skips_it_and_redacts_the_rest()
     {
         var logger = new RecordingLogger();
