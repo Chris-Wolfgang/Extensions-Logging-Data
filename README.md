@@ -106,8 +106,8 @@ The optional **`Wolfgang.Extensions.Logging.Data.EntityFramework6`** package wir
 // At application startup, before any DbContext is used:
 EntityFramework6Logging.AddLoggingInterceptors(
     logger,
-    excludedParameterNames: new[] { "password" },   // optional — redacted in logged commands
-    level: LogLevel.Information);                    // optional — defaults to Information
+    excludedParameterNames: new[] { "password" },   // redacted in logged commands
+    level: LogLevel.Information);                    // the level every entry is written at
 ```
 
 Shorter overloads cover the common cases: `AddLoggingInterceptors(logger)`, `AddLoggingInterceptors(logger, LogLevel.Debug)` and `AddLoggingInterceptors(logger, new[] { "password" })`.
@@ -142,7 +142,7 @@ See each package's NuGet page for the authoritative per-TFM compatibility matrix
 
 ## 🔍 Code Quality & Static Analysis
 
-This project enforces strict code quality standards through **7 specialized analyzers** and async-first custom rules:
+This project enforces strict code quality standards through **8 specialized analyzers** and async-first custom rules:
 
 1. **Microsoft.CodeAnalysis.NetAnalyzers** — built-in .NET analyzers for correctness and performance
 2. **Roslynator.Analyzers** — advanced refactoring and code quality rules
@@ -151,6 +151,7 @@ This project enforces strict code quality standards through **7 specialized anal
 5. **Microsoft.CodeAnalysis.BannedApiAnalyzers** — prevents usage of banned synchronous APIs
 6. **Meziantou.Analyzer** — comprehensive code quality rules
 7. **SonarAnalyzer.CSharp** — industry-standard code analysis
+8. **Microsoft.CodeAnalysis.PublicApiAnalyzers** — tracks the public API surface of both packages (`PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt`)
 
 ### Async-First Enforcement
 
@@ -169,7 +170,7 @@ The repo uses **`BannedSymbols.txt`** to prohibit blocking APIs:
 
 ### Prerequisites
 
-- .NET 10.0 SDK (the full multi-targeting test matrix also needs the .NET Core 3.1 and .NET 5 / 6 / 7 / 8 / 9 runtimes, plus .NET Framework 4.6.2 - 4.8.1 on Windows)
+- .NET 11.0 SDK (`global.json` pins `11.0.100` with `rollForward: latestFeature`; the full multi-targeting test matrix also needs the .NET 5 / 6 / 7 / 8 / 9 / 10 runtimes, plus .NET Framework 4.6.2 - 4.8.1 on Windows)
 - Optional: [PowerShell Core](https://github.com/PowerShell/PowerShell) for the formatting / build helper scripts
 
 ### Build steps
