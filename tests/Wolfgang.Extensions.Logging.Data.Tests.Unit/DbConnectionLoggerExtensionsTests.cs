@@ -173,6 +173,47 @@ public class DbConnectionLoggerExtensionsTests
 
 
 
+    [Theory]
+    [InlineData("NotSupported")]
+    [InlineData("NotImplemented")]
+    [InlineData("Db")]
+    public void LogDbConnection_when_server_version_throws_a_provider_exception_logs_null_server_version(string exceptionKind)
+    {
+        var logger = new RecordingLogger();
+        var connection = new FakeDbConnection
+        {
+            StateValue = ConnectionState.Open,
+            ServerVersionException = exceptionKind switch
+            {
+                "NotSupported" => new NotSupportedException("not supported"),
+                "NotImplemented" => new NotImplementedException("not implemented"),
+                _ => new FakeDbException("connection dropped"),
+            }
+        };
+
+        logger.LogDbConnection(connection);
+
+        var entry = Assert.Single(logger.Entries);
+        Assert.Null(entry.GetValue("ServerVersion"));
+    }
+
+
+
+    [Fact]
+    public void LogDbConnection_when_server_version_throws_an_unrelated_exception_lets_it_escape()
+    {
+        var logger = new RecordingLogger();
+        var connection = new FakeDbConnection
+        {
+            StateValue = ConnectionState.Open,
+            ServerVersionException = new ArgumentException("a bug, not a provider limitation")
+        };
+
+        Assert.Throws<ArgumentException>(() => logger.LogDbConnection(connection));
+    }
+
+
+
     [Fact]
     public void LogDbConnection_when_connection_string_has_a_password_redacts_it()
     {
@@ -445,5 +486,18 @@ public class DbConnectionLoggerExtensionsTests
         Assert.Equal("bar", parsed["Database"]);
         Assert.Equal("bob", parsed["User ID"]);
         Assert.Equal("15", parsed["Connect Timeout"]);
+    }
+}
+
+
+
+/// <summary>
+/// Concrete <see cref="DbException"/> (the base type is abstract) for the ServerVersion tests.
+/// </summary>
+internal sealed class FakeDbException : DbException
+{
+    public FakeDbException(string message)
+        : base(message)
+    {
     }
 }
