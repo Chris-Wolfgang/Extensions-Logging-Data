@@ -307,6 +307,23 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
+    public void LogCommandText_when_a_property_getter_throws_renders_an_error_placeholder_for_it()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new ParametersWithThrowingGetter { Id = 7 };
+
+        logger.LogCommandText("SELECT 1", parameters);
+
+        Assert.Equal
+        (
+            "{Id=7, Lazy=<error: InvalidOperationException>}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
     public void LogCommandText_when_object_has_mixed_value_types_renders_each_value()
     {
         var logger = new RecordingLogger();
@@ -479,4 +496,17 @@ internal sealed class ParametersWithIndexerAndWriteOnlyProperty : IHasWriteOnlyP
 #pragma warning restore S2376, CA1044
 
     public int this[int index] => index;
+}
+
+
+
+/// <summary>
+/// Parameter object whose second property throws when read, like a lazy-loading entity whose
+/// context has been disposed.
+/// </summary>
+internal sealed class ParametersWithThrowingGetter
+{
+    public int Id { get; set; }
+
+    public string Lazy => throw new InvalidOperationException("The context has been disposed.");
 }
