@@ -37,7 +37,7 @@ await connection.OpenAsync();
 
 // Logs one structured entry: ConnectionType, Database, DataSource,
 // ServerVersion, State, ConnectionTimeout, ConnectionString - with
-// Password / Pwd keys removed before the entry is written.
+// password, token and other secret keys removed before the entry is written.
 logger.LogDbConnection(connection);
 
 // A different level than the default Information:

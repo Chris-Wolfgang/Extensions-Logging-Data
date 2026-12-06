@@ -1,6 +1,6 @@
 # Wolfgang.Extensions.Logging.Data
 
-Extension methods on `ILogger` for logging a `DbConnection`, a `DbCommand`, or command text with its parameters — with credential redaction baked in so passwords never reach the log.
+Extension methods on `ILogger` for logging a `DbConnection`, a `DbCommand`, or command text with its parameters — with credential redaction baked in: password, token and other secret connection-string keys are removed before anything is logged.
 
 [![NuGet](https://img.shields.io/nuget/v/Wolfgang.Extensions.Logging.Data.svg?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Wolfgang.Extensions.Logging.Data)
 [![NuGet downloads](https://img.shields.io/nuget/dt/Wolfgang.Extensions.Logging.Data.svg?logo=nuget&label=downloads)](https://www.nuget.org/packages/Wolfgang.Extensions.Logging.Data)
@@ -57,7 +57,7 @@ await connection.OpenAsync();
 
 // Logs one structured entry: ConnectionType, Database, DataSource,
 // ServerVersion, State, ConnectionTimeout, ConnectionString — with
-// Password / Pwd keys removed before the entry is written.
+// password, token and other secret keys removed before the entry is written.
 logger.LogDbConnection(connection);
 ```
 
@@ -87,7 +87,7 @@ logger.LogDbConnection(connection, LogLevel.Debug);
 | Log a live `DbCommand` at a specific `LogLevel` | `ILogger.LogDbCommand(DbCommand, LogLevel)` |
 | Log a live `DbCommand`, redacting named parameters | `ILogger.LogDbCommand(DbCommand, IEnumerable<string>)` |
 | Log a live `DbCommand`, redacting named parameters, at a specific `LogLevel` | `ILogger.LogDbCommand(DbCommand, IEnumerable<string>, LogLevel)` |
-| **Credential redaction** — `Password` / `Pwd` keys are stripped from the connection string before it's emitted | (built-in to every overload) |
+| **Credential redaction** — every connection-string key whose name contains `password`, `pwd`, `secret`, `token`, `private_key`, `privatekey`, `accesskey`, `accountkey`, `passcode` or `passphrase` is stripped before it's emitted | (built-in to every overload) |
 | **Structured logging** — emits as templated log entry with named properties (`{ConnectionType}`, `{Database}`, `{DataSource}`, etc.) for structured-log sinks like Serilog, Application Insights, or Elastic | (built-in) |
 | **`IsEnabled(level)` short-circuit** — work is skipped if the log level isn't enabled, so the redaction / `DbConnectionStringBuilder` parse only runs when the entry will actually be written | (built-in) |
 | **Null-safe** — throws `ArgumentNullException` (not `NullReferenceException`) when `logger` or any other reference argument (`connection`, `command`, `commandText`, `parameters`, `excludedParameterNames`) is `null` | (every overload) |
