@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data.Common;
 using System.Globalization;
 using System.Threading;
@@ -113,7 +114,12 @@ public class GlobalizationInvarianceTests
         logger.LogCommandText
         (
             "INSERT ...",
-            new { ratio = 1.5, amount = 1234.56m, when }
+            new Dictionary<string, object?>
+            {
+                ["ratio"] = 1.5,
+                ["amount"] = 1234.56m,
+                ["when"] = when
+            }
         );
 
         var rendered = (string)Assert.Single(logger.Entries).GetValue("Parameters")!;
