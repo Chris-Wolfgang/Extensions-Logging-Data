@@ -5,7 +5,7 @@ This guide will help you quickly get up and running with Wolfgang.Extensions.Log
 ## Prerequisites
 
 - An application that logs through `Microsoft.Extensions.Logging` (any `ILogger` or `ILogger<T>`).
-- A target framework the package supports: .NET Framework 4.6.2+, .NET Standard 2.0 / 2.1 hosts, or .NET 10.
+- A target framework the package supports: .NET Framework 4.6.2+, .NET Standard 2.0 / 2.1 hosts, .NET 10 or .NET 11.
 - Any ADO.NET provider (`System.Data.SqlClient`, `Microsoft.Data.SqlClient`, `Microsoft.Data.Sqlite`, Npgsql, ...).
   The methods take the provider-neutral `DbConnection` and `DbCommand` base types.
 
@@ -72,7 +72,7 @@ EntityFramework6Logging.AddLoggingInterceptors(
 
 - Explore the [API Reference](../api/index.md) for detailed documentation
 - Read the [Introduction](introduction.md) to learn more about Wolfgang.Extensions.Logging.Data
-- Check out example projects in the [GitHub repository](https://github.com/Chris-Wolfgang/Extensions-Logging-Data)
+- Browse the source and tests in the [GitHub repository](https://github.com/Chris-Wolfgang/Extensions-Logging-Data)
 
 ## Common Issues
 
