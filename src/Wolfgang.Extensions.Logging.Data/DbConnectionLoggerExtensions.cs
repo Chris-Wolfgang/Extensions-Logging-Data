@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using Microsoft.Extensions.Logging;
@@ -10,11 +11,15 @@ namespace Wolfgang.Extensions.Logging.Data;
 /// </summary>
 /// <remarks>
 /// The <see cref="DbConnection.ConnectionString"/> is parsed via
-/// <see cref="DbConnectionStringBuilder"/> and the <c>Password</c> and <c>Pwd</c> keys are
-/// removed before logging so credentials are never written to the log. Key matching is
-/// case-insensitive per the <see cref="DbConnectionStringBuilder"/> contract, so
-/// <c>password</c>, <c>PASSWORD</c>, etc. are all redacted. All other keys, including the
-/// user name (<c>User ID</c>, <c>UID</c>, etc.), are preserved.
+/// <see cref="DbConnectionStringBuilder"/> and every key whose name contains one of the secret
+/// markers <c>password</c>, <c>pwd</c>, <c>secret</c>, <c>token</c>, <c>private_key</c>,
+/// <c>privatekey</c>, <c>accesskey</c>, <c>accountkey</c>, <c>passcode</c> or <c>passphrase</c>
+/// is removed before logging. That covers <c>Password</c> and <c>Pwd</c> as well as
+/// provider-specific keywords such as <c>HexPassword</c>, <c>SSL Password</c>,
+/// <c>Jet OLEDB:Database Password</c>, <c>private_key_pwd</c> and <c>SharedAccessKey</c>.
+/// Matching is ordinal and case-insensitive. All other keys, including the user name
+/// (<c>User ID</c>, <c>UID</c>, etc.), are preserved. A secret stored under a key name that
+/// contains none of the markers is not recognised.
 /// </remarks>
 public static class DbConnectionLoggerExtensions
 {
@@ -23,6 +28,26 @@ public static class DbConnectionLoggerExtensions
     /// parse. The raw string is never logged because it may contain a password.
     /// </summary>
     internal const string UnparseableConnectionStringPlaceholder = "<unparseable connection string redacted>";
+
+
+
+    /// <summary>
+    /// Substrings that mark a connection-string key as secret. A key is removed when its name
+    /// contains any of them (ordinal, case-insensitive).
+    /// </summary>
+    private static readonly string[] SecretKeyMarkers =
+    {
+        "password",
+        "pwd",
+        "secret",
+        "token",
+        "private_key",
+        "privatekey",
+        "accesskey",
+        "accountkey",
+        "passcode",
+        "passphrase",
+    };
 
 
 
@@ -109,11 +134,11 @@ public static class DbConnectionLoggerExtensions
 
     /// <summary>
     /// Parses <paramref name="connectionString"/> via <see cref="DbConnectionStringBuilder"/>
-    /// and removes the <c>Password</c> and <c>Pwd</c> keys (case-insensitive).
+    /// and removes every key whose name contains a secret marker (case-insensitive).
     /// </summary>
     /// <param name="connectionString">The raw connection string. May be <see langword="null"/> or empty.</param>
     /// <returns>
-    /// The connection string with password keys removed, <see cref="string.Empty"/> when the
+    /// The connection string with secret keys removed, <see cref="string.Empty"/> when the
     /// input is null or empty, or <see cref="UnparseableConnectionStringPlaceholder"/> when the
     /// input does not conform to the generic connection-string grammar.
     /// </returns>
@@ -140,17 +165,46 @@ public static class DbConnectionLoggerExtensions
             return UnparseableConnectionStringPlaceholder;
         }
 
-        // DbConnectionStringBuilder.Remove is a no-op for keys that aren't present
-        // (returns false rather than throwing), so the ContainsKey checks would be
-        // redundant. Key matching is case-insensitive per the type contract, so
-        // "password" / "PASSWORD" / etc. are removed by either call.
-        builder.Remove("Password");
-        builder.Remove("Pwd");
+        // Collect first: the key collection cannot change while it is enumerated.
+        var secretKeys = new List<string>();
+        foreach (string key in builder.Keys)
+        {
+            if (IsSecretKey(key))
+            {
+                secretKeys.Add(key);
+            }
+        }
+
+        foreach (var key in secretKeys)
+        {
+            builder.Remove(key);
+        }
 
         // The getter never returns null, but the net462 / netstandard2.0 reference assemblies
         // annotate it as nullable, so the fallback stays for the compiler.
         // Stryker disable once String : equivalent mutant; the fallback is never reached.
         return builder.ConnectionString ?? string.Empty;
+    }
+
+
+
+    /// <summary>
+    /// Returns <see langword="true"/> when <paramref name="key"/> contains any of the
+    /// <see cref="SecretKeyMarkers"/> (ordinal, case-insensitive).
+    /// </summary>
+    /// <param name="key">A connection-string key name.</param>
+    /// <returns><see langword="true"/> when the key holds a secret.</returns>
+    internal static bool IsSecretKey(string key)
+    {
+        foreach (var marker in SecretKeyMarkers)
+        {
+            if (key.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 
