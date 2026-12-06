@@ -30,7 +30,7 @@ public class CommandRedactionFuzzTests
 
 
     [Fact]
-    public void LogDbCommand_redacts_every_excluded_parameter_and_only_those()
+    public void LogDbCommand_when_parameters_are_excluded_redacts_every_excluded_parameter_and_only_those()
     {
         Gen
             .Select
