@@ -203,7 +203,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), Array.Empty<string>(), LogLevel.Information);
+        LogObjectCommandText(logger, commandText, parameters, Array.Empty<string>(), LogLevel.Information);
     }
 
 
@@ -223,7 +223,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters, LogLevel level)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), Array.Empty<string>(), level);
+        LogObjectCommandText(logger, commandText, parameters, Array.Empty<string>(), level);
     }
 
 
@@ -248,7 +248,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters, IEnumerable<string> excludedParameterNames)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), excludedParameterNames, LogLevel.Information);
+        LogObjectCommandText(logger, commandText, parameters, excludedParameterNames, LogLevel.Information);
     }
 
 
@@ -274,7 +274,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters, IEnumerable<string> excludedParameterNames, LogLevel level)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), excludedParameterNames, level);
+        LogObjectCommandText(logger, commandText, parameters, excludedParameterNames, level);
     }
 
 
@@ -377,6 +377,49 @@ public static class DbCommandLoggerExtensions
         }
 
         WriteCommandEntry(logger, command.CommandText ?? string.Empty, ToDictionary(command.Parameters), excludedParameterNames, level);
+    }
+
+
+
+    /// <summary>
+    /// Shared body of the anonymous-object overloads: validates every argument and checks
+    /// <c>ILogger.IsEnabled</c> before reflecting over <paramref name="parameters"/>, so a
+    /// disabled level costs no reflection and no allocation.
+    /// </summary>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when <paramref name="logger"/>, <paramref name="commandText"/>,
+    /// <paramref name="parameters"/>, or <paramref name="excludedParameterNames"/> is
+    /// <see langword="null"/>.
+    /// </exception>
+    [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
+    private static void LogObjectCommandText(ILogger logger, string commandText, object parameters, IEnumerable<string> excludedParameterNames, LogLevel level)
+    {
+        if (logger is null)
+        {
+            throw new ArgumentNullException(nameof(logger));
+        }
+
+        if (commandText is null)
+        {
+            throw new ArgumentNullException(nameof(commandText));
+        }
+
+        if (parameters is null)
+        {
+            throw new ArgumentNullException(nameof(parameters));
+        }
+
+        if (excludedParameterNames is null)
+        {
+            throw new ArgumentNullException(nameof(excludedParameterNames));
+        }
+
+        if (!logger.IsEnabled(level))
+        {
+            return;
+        }
+
+        WriteCommandEntry(logger, commandText, ToDictionary(parameters), excludedParameterNames, level);
     }
 
 
