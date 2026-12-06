@@ -186,7 +186,11 @@ public static class DbCommandLoggerExtensions
     /// <param name="commandText">The SQL command text.</param>
     /// <param name="parameters">
     /// An object whose public readable properties become the command parameters — e.g.
-    /// <c>new { id = 1, name = "abc" }</c>.
+    /// <c>new { id = 1, name = "abc" }</c>. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
     /// </param>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="logger"/>, <paramref name="commandText"/>, or
@@ -214,7 +218,13 @@ public static class DbCommandLoggerExtensions
     /// </summary>
     /// <param name="logger">The logger to write to.</param>
     /// <param name="commandText">The SQL command text.</param>
-    /// <param name="parameters">An object whose public readable properties become the command parameters.</param>
+    /// <param name="parameters">
+    /// An object whose public readable properties become the command parameters. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
+    /// </param>
     /// <param name="level">The log level to write the entry at.</param>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="logger"/>, <paramref name="commandText"/>, or
@@ -235,7 +245,13 @@ public static class DbCommandLoggerExtensions
     /// </summary>
     /// <param name="logger">The logger to write to.</param>
     /// <param name="commandText">The SQL command text.</param>
-    /// <param name="parameters">An object whose public readable properties become the command parameters.</param>
+    /// <param name="parameters">
+    /// An object whose public readable properties become the command parameters. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
+    /// </param>
     /// <param name="excludedParameterNames">
     /// Parameter names whose values should be redacted. Matching is case-insensitive and
     /// prefix-tolerant (<c>@name</c>, <c>:name</c>, <c>?name</c>, <c>name</c> are equivalent).
@@ -260,7 +276,13 @@ public static class DbCommandLoggerExtensions
     /// </summary>
     /// <param name="logger">The logger to write to.</param>
     /// <param name="commandText">The SQL command text.</param>
-    /// <param name="parameters">An object whose public readable properties become the command parameters.</param>
+    /// <param name="parameters">
+    /// An object whose public readable properties become the command parameters. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
+    /// </param>
     /// <param name="excludedParameterNames">
     /// Parameter names whose values should be redacted. Matching is case-insensitive and
     /// prefix-tolerant (<c>@name</c>, <c>:name</c>, <c>?name</c>, <c>name</c> are equivalent).
@@ -490,6 +512,27 @@ public static class DbCommandLoggerExtensions
         if (parameters is IReadOnlyDictionary<string, object?> dictionary)
         {
             return dictionary;
+        }
+
+        // Dictionary-shaped parameter bags that are not IReadOnlyDictionary<string, object?>
+        // (it is not covariant): ExpandoObject implements only IDictionary<string, object>, and
+        // Dictionary<string, string> / Dictionary<string, int> / Hashtable implement the
+        // non-generic IDictionary. Reflecting over them would log the collection's own
+        // properties (Count, Keys, Comparer) instead of the parameters.
+        if (parameters is IDictionary<string, object?> genericDictionary)
+        {
+            return new Dictionary<string, object?>(genericDictionary, StringComparer.Ordinal);
+        }
+
+        if (parameters is System.Collections.IDictionary nonGenericDictionary)
+        {
+            var copy = new Dictionary<string, object?>(nonGenericDictionary.Count, StringComparer.Ordinal);
+            foreach (System.Collections.DictionaryEntry entry in nonGenericDictionary)
+            {
+                copy[Convert.ToString(entry.Key, CultureInfo.InvariantCulture) ?? string.Empty] = entry.Value;
+            }
+
+            return copy;
         }
 
         var reader = PropertyReaderCache.GetOrAdd(parameters.GetType(), BuildPropertyReader);
