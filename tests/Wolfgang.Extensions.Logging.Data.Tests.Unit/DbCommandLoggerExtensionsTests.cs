@@ -57,6 +57,66 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
+    public void LogCommandText_dict_when_excludedParameterNames_is_null_names_excludedParameterNames_in_the_exception()
+    {
+        var logger = new RecordingLogger();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", SampleParameters(), (IEnumerable<string>)null!));
+
+        Assert.Equal("excludedParameterNames", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_excludedParameterNames_is_null_names_excludedParameterNames_in_the_exception()
+    {
+        var logger = new RecordingLogger();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", new { id = 1 }, (IEnumerable<string>)null!));
+
+        Assert.Equal("excludedParameterNames", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_logger_is_null_names_logger_in_the_exception()
+    {
+        ILogger logger = null!;
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", new { id = 1 }));
+
+        Assert.Equal("logger", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_commandText_is_null_names_commandText_in_the_exception()
+    {
+        var logger = new RecordingLogger();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText(null!, new { id = 1 }));
+
+        Assert.Equal("commandText", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_parameters_is_null_and_level_is_disabled_still_throws()
+    {
+        var logger = new RecordingLogger { MinimumLevel = LogLevel.Warning };
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", (object)null!));
+
+        Assert.Equal("parameters", exception.ParamName);
+    }
+
+
+
+    [Fact]
     public void LogCommandText_object_when_parameters_is_null_throws_ArgumentNullException()
     {
         var logger = new RecordingLogger();

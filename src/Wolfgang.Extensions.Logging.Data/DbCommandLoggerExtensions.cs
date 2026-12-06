@@ -539,6 +539,9 @@ public static class DbCommandLoggerExtensions
             var copy = new Dictionary<string, object?>(nonGenericDictionary.Count, StringComparer.Ordinal);
             foreach (System.Collections.DictionaryEntry entry in nonGenericDictionary)
             {
+                // Dictionary keys are never null, so Convert.ToString never returns null here; the
+                // fallback is for the nullable annotation only.
+                // Stryker disable once String : equivalent mutant; the fallback is never reached.
                 copy[Convert.ToString(entry.Key, CultureInfo.InvariantCulture) ?? string.Empty] = entry.Value;
             }
 
