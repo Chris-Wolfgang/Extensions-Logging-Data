@@ -206,10 +206,10 @@ public class DbConnectionLoggerExtensionsTests
         var connection = new FakeDbConnection
         {
             StateValue = ConnectionState.Open,
-            ServerVersionException = new ArgumentException("a bug, not a provider limitation")
+            ServerVersionException = new FormatException("a bug, not a provider limitation")
         };
 
-        Assert.Throws<ArgumentException>(() => logger.LogDbConnection(connection));
+        Assert.Throws<FormatException>(() => logger.LogDbConnection(connection));
     }
 
 
