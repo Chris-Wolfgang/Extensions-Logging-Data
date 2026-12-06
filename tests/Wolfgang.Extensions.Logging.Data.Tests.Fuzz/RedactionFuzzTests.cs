@@ -28,7 +28,13 @@ public class RedactionFuzzTests
             .Select(s => "ZQX" + s);
 
     private static readonly Gen<string> RedactedKeyName =
-        Gen.OneOf("Password", "password", "PASSWORD", "pAsSwOrD", "Pwd", "pwd", "PWD");
+        Gen.OneOf
+        (
+            "Password", "password", "PASSWORD", "pAsSwOrD", "Pwd", "pwd", "PWD",
+            "HexPassword", "SSL Password", "Jet OLEDB:Database Password", "CertificatePassword",
+            "private_key_pwd", "token", "Access Token", "Proxy Password", "SharedAccessKey",
+            "AccountKey", "Client Secret", "Passphrase", "Passcode"
+        );
 
     private static readonly Gen<(string Key, string Value)> OrdinaryPair =
         Gen.Select

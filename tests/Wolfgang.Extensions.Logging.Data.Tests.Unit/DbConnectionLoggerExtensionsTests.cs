@@ -248,6 +248,68 @@ public class DbConnectionLoggerExtensionsTests
 
 
 
+    [Theory]
+    [InlineData("Data Source=a.db;HexPassword=ZQX53454352455431")]
+    [InlineData("Provider=Microsoft.Jet.OLEDB.4.0;Jet OLEDB:Database Password=ZQXSECRET1")]
+    [InlineData("Host=h;Username=u;SSL Password=ZQXSECRET2")]
+    [InlineData("Server=h;Uid=u;CertificatePassword=ZQXSECRET3")]
+    [InlineData("Account=a;User=u;private_key_pwd=ZQXSECRET4")]
+    [InlineData("Account=a;User=u;token=ZQXSECRET5")]
+    [InlineData("Data Source=o;User Id=u;Proxy Password=ZQXSECRET6")]
+    [InlineData("Endpoint=sb://h/;SharedAccessKeyName=n;SharedAccessKey=ZQXSECRET7")]
+    [InlineData("DefaultEndpointsProtocol=https;AccountName=a;AccountKey=ZQXSECRET8")]
+    [InlineData("Server=h;Client Secret=ZQXSECRET9")]
+    [InlineData("Server=h;Access Token=ZQXSECRET10")]
+    [InlineData("Server=h;Passphrase=ZQXSECRET11")]
+    [InlineData("Server=h;Passcode=ZQXSECRET12")]
+    [InlineData("Server=h;PrivateKey=ZQXSECRET13")]
+    public void RedactConnectionString_when_a_provider_specific_secret_key_is_present_removes_it(string connectionString)
+    {
+        var redacted = DbConnectionLoggerExtensions.RedactConnectionString(connectionString);
+
+        Assert.DoesNotContain("ZQX", redacted, StringComparison.OrdinalIgnoreCase);
+    }
+
+
+
+    [Fact]
+    public void RedactConnectionString_when_secret_keys_are_present_keeps_every_other_key()
+    {
+        var redacted = DbConnectionLoggerExtensions.RedactConnectionString("Server=h;User ID=bob;SSL Password=s1;Database=d;Token=s2");
+
+        var parsed = new DbConnectionStringBuilder { ConnectionString = redacted };
+        Assert.Equal(3, parsed.Count);
+        Assert.Equal("h", parsed["Server"]);
+        Assert.Equal("bob", parsed["User ID"]);
+        Assert.Equal("d", parsed["Database"]);
+    }
+
+
+
+    [Theory]
+    [InlineData("Password", true)]
+    [InlineData("hexpassword", true)]
+    [InlineData("PWD", true)]
+    [InlineData("client secret", true)]
+    [InlineData("Access Token", true)]
+    [InlineData("private_key_file", true)]
+    [InlineData("PrivateKey", true)]
+    [InlineData("SharedAccessKey", true)]
+    [InlineData("AccountKey", true)]
+    [InlineData("Passcode", true)]
+    [InlineData("Passphrase", true)]
+    [InlineData("Server", false)]
+    [InlineData("User ID", false)]
+    [InlineData("Database", false)]
+    [InlineData("SharedAccessKeyName", true)]
+    [InlineData("", false)]
+    public void IsSecretKey_when_called_returns_whether_the_key_contains_a_secret_marker(string key, bool expected)
+    {
+        Assert.Equal(expected, DbConnectionLoggerExtensions.IsSecretKey(key));
+    }
+
+
+
     [Fact]
     public void RedactConnectionString_when_User_ID_is_present_keeps_its_value()
     {
