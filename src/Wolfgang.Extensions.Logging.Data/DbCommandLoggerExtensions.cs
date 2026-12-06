@@ -472,11 +472,31 @@ public static class DbCommandLoggerExtensions
             var result = new Dictionary<string, object?>(properties.Length, StringComparer.Ordinal);
             foreach (var property in properties)
             {
-                result[property.Name] = property.GetValue(instance);
+                result[property.Name] = ReadProperty(property, instance);
             }
 
             return result;
         };
+    }
+
+
+
+    /// <summary>
+    /// Reads one property for logging. A getter that throws (a lazy-loading entity, a property
+    /// that validates state) must not make the logging call throw, so its value is rendered as
+    /// <c>&lt;error: ExceptionType&gt;</c> instead.
+    /// </summary>
+    [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
+    private static object? ReadProperty(PropertyInfo property, object instance)
+    {
+        try
+        {
+            return property.GetValue(instance);
+        }
+        catch (TargetInvocationException ex)
+        {
+            return "<error: " + (ex.InnerException ?? ex).GetType().Name + ">";
+        }
     }
 
 
