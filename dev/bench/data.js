@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796527825302,
+  "lastUpdate": 1796609793553,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "BenchmarkDotNet": [
@@ -2508,6 +2508,90 @@ window.BENCHMARK_DATA = {
             "value": 2707.288433074951,
             "unit": "ns",
             "range": "± 4.212207395689763"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "09ac86529d448756f28fa94824ae460e55ec3dc4",
+          "message": "test: kill the argument-guard mutants left in the LogCommandText overloads (#483)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T21:13:27-05:00",
+          "tree_id": "5a408a352c8bbe7667f3f46fb2205d4a0de51b0f",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/09ac86529d448756f28fa94824ae460e55ec3dc4"
+        },
+        "date": 1796609791446,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger",
+            "value": 270.9586181640625,
+            "unit": "ns",
+            "range": "± 2.591300723764093"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger_NoExclusions",
+            "value": 202.2126433054606,
+            "unit": "ns",
+            "range": "± 1.2859050795653109"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger",
+            "value": 356.0485364596049,
+            "unit": "ns",
+            "range": "± 2.2399901183961703"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger_NoExclusions",
+            "value": 282.51899576187134,
+            "unit": "ns",
+            "range": "± 3.3755966340194936"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_EnabledLogger",
+            "value": 350.300174554189,
+            "unit": "ns",
+            "range": "± 4.70110570669476"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_DisabledLogger_FastPath",
+            "value": 0.006766647100448608,
+            "unit": "ns",
+            "range": "± 0.008479320731271823"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_DisabledLogger_FastPath",
+            "value": 0.0021740918358167014,
+            "unit": "ns",
+            "range": "± 0.00319745581788956"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_DisabledLogger_FastPath",
+            "value": 0.0005216846863428751,
+            "unit": "ns",
+            "range": "± 0.0004580330831151066"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_FullWork",
+            "value": 2383.945100148519,
+            "unit": "ns",
+            "range": "± 13.28372670902325"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_ExplicitDebugLevel",
+            "value": 2372.907413482666,
+            "unit": "ns",
+            "range": "± 20.594603619187225"
           }
         ]
       }
