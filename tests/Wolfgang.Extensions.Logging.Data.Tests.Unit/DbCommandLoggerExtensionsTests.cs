@@ -307,6 +307,63 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
+    public void LogCommandText_when_log_level_is_disabled_does_not_read_the_object_parameters()
+    {
+        var logger = new RecordingLogger { MinimumLevel = LogLevel.Warning };
+        var parameters = new ParametersWithReadCounter();
+
+        logger.LogCommandText("SELECT 1", parameters);
+        logger.LogCommandText("SELECT 1", parameters, LogLevel.Debug);
+        logger.LogCommandText("SELECT 1", parameters, new[] { "id" });
+        logger.LogCommandText("SELECT 1", parameters, new[] { "id" }, LogLevel.Information);
+
+        Assert.Empty(logger.Entries);
+        Assert.Equal(0, parameters.Reads);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_log_level_is_enabled_reads_the_object_parameters_once()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new ParametersWithReadCounter();
+
+        logger.LogCommandText("SELECT 1", parameters, LogLevel.Debug);
+
+        Assert.Single(logger.Entries);
+        Assert.Equal(1, parameters.Reads);
+    }
+
+
+
+#if NET8_0_OR_GREATER
+    [Fact]
+    public void LogCommandText_when_logger_is_disabled_and_parameters_are_an_object_does_not_allocate()
+    {
+        ILogger logger = Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+        object parameters = new { id = 42, password = "hunter2" };
+        var excluded = new[] { "password" };
+
+        for (var i = 0; i < 3; i++)
+        {
+            logger.LogCommandText("SELECT 1", parameters, excluded);
+        }
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 1000; i++)
+        {
+            logger.LogCommandText("SELECT 1", parameters, excluded);
+        }
+        var allocatedBytes = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        Assert.Equal(0, allocatedBytes);
+    }
+
+
+
+#endif
+    [Fact]
     public void LogCommandText_when_a_property_getter_throws_renders_an_error_placeholder_for_it()
     {
         var logger = new RecordingLogger();
@@ -509,4 +566,24 @@ internal sealed class ParametersWithThrowingGetter
     public int Id { get; set; }
 
     public string Lazy => throw new InvalidOperationException("The context has been disposed.");
+}
+
+
+
+/// <summary>
+/// Parameter object that counts how often its property is read, to prove the anonymous-object
+/// overloads do not reflect over it when the level is disabled.
+/// </summary>
+internal sealed class ParametersWithReadCounter
+{
+    public int Reads { get; private set; }
+
+    public int Id
+    {
+        get
+        {
+            Reads++;
+            return 1;
+        }
+    }
 }
