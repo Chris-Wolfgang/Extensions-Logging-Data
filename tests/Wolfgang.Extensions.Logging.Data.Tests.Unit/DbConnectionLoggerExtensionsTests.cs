@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers;
 using Xunit;
@@ -304,6 +305,8 @@ public class DbConnectionLoggerExtensionsTests
     [InlineData("Server=h;Passphrase=ZQXSECRET11")]
     [InlineData("Server=h;Passcode=ZQXSECRET12")]
     [InlineData("Server=h;PrivateKey=ZQXSECRET13")]
+    [SuppressMessage("Major Code Smell", "S2068:Hard-coded credentials are security-sensitive",
+        Justification = "Fake secrets (ZQX marker values) that the test feeds to RedactConnectionString to prove each provider-specific key is removed; not real credentials.")]
     public void RedactConnectionString_when_a_provider_specific_secret_key_is_present_removes_it(string connectionString)
     {
         var redacted = DbConnectionLoggerExtensions.RedactConnectionString(connectionString);
