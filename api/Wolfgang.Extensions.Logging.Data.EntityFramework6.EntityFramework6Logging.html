@@ -16,17 +16,23 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/new/v0.3.1/apiSpec/new?filename=Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/new/v0.4.0/apiSpec/new?filename=Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -75,11 +81,12 @@
 
 
   <h1 id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging" class="text-break">
-Class EntityFramework6Logging  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.3.1/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L23"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">Class EntityFramework6Logging</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
-    <dl><dt>Namespace</dt><dd><a class="xref" href="Wolfgang.html">Wolfgang</a>.<a class="xref" href="Wolfgang.Extensions.html">Extensions</a>.<a class="xref" href="Wolfgang.Extensions.Logging.html">Logging</a>.<a class="xref" href="Wolfgang.Extensions.Logging.Data.html">Data</a>.<a class="xref" href="Wolfgang.Extensions.Logging.Data.EntityFramework6.html">EntityFramework6</a></dd></dl>
+    <dl><dt>Namespace</dt><dd><span class="xref">Wolfgang</span>.<span class="xref">Extensions</span>.<span class="xref">Logging</span>.<a class="xref" href="Wolfgang.Extensions.Logging.Data.html">Data</a>.<a class="xref" href="Wolfgang.Extensions.Logging.Data.EntityFramework6.html">EntityFramework6</a></dd></dl>
   <dl><dt>Assembly</dt><dd>Wolfgang.Extensions.Logging.Data.EntityFramework6.dll</dd></dl>
   </div>
 
@@ -143,6 +150,11 @@ interceptor twice doubles every log entry. To make the common "call it once per 
 pattern safe, this type keeps a static record of the loggers it has already registered
 and treats a repeat registration of the same logger instance as a no-op.
 </p>
+<p>
+EF6 offers no way to remove a registration through this type, so every registered logger is
+retained (and keeps logging) for the lifetime of the process. Register long-lived (singleton)
+loggers only; do not register a per-request or per-scope logger.
+</p>
 </div>
 
 
@@ -150,11 +162,154 @@ and treats a repeat registration of the same logger instance as a no-op.
 </h2>
 
 
-  <a id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors*"></a>
+  <a id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger)">
+    <span dir="auto">AddLoggingInterceptors(ILogger)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers command, connection, and transaction logging interceptors for the given
+<code class="paramref">logger</code> into the EF6 interception pipeline, logging every non-error
+event at <code>LogLevel.Information</code> with no parameter redaction. Safe to call more than
+once with the same <code class="paramref">logger</code> instance — repeat calls are a no-op.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddLoggingInterceptors(ILogger logger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logger</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger">ILogger</a></dt>
+    <dd><p>The logger every EF6 event is written to.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger__examples">Examples</h4>
+  <pre><code class="lang-csharp">EntityFramework6Logging.AddLoggingInterceptors(logger);</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown when <code class="paramref">logger</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_Microsoft_Extensions_Logging_LogLevel_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,Microsoft.Extensions.Logging.LogLevel)">
+    <span dir="auto">AddLoggingInterceptors(ILogger, LogLevel)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers command, connection, and transaction logging interceptors for the given
+<code class="paramref">logger</code> into the EF6 interception pipeline, logging every non-error
+event at <code class="paramref">level</code> with no parameter redaction. Safe to call more than
+once with the same <code class="paramref">logger</code> instance — repeat calls are a no-op.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddLoggingInterceptors(ILogger logger, LogLevel level)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logger</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger">ILogger</a></dt>
+    <dd><p>The logger every EF6 event is written to.</p>
+</dd>
+    <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.loglevel">LogLevel</a></dt>
+    <dd><p>The level every non-error event is logged at.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_Microsoft_Extensions_Logging_LogLevel__examples">Examples</h4>
+  <pre><code class="lang-csharp">EntityFramework6Logging.AddLoggingInterceptors(logger, LogLevel.Debug);</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown when <code class="paramref">logger</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_System_Collections_Generic_IEnumerable_System_String__" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,System.Collections.Generic.IEnumerable{System.String})">
+    <span dir="auto">AddLoggingInterceptors(ILogger, IEnumerable&lt;string&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers command, connection, and transaction logging interceptors for the given
+<code class="paramref">logger</code> into the EF6 interception pipeline, logging every non-error
+event at <code>LogLevel.Information</code> and redacting the values of
+<code class="paramref">excludedParameterNames</code>. Safe to call more than once with the same
+<code class="paramref">logger</code> instance — repeat calls are a no-op.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddLoggingInterceptors(ILogger logger, IEnumerable&lt;string&gt; excludedParameterNames)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logger</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger">ILogger</a></dt>
+    <dd><p>The logger every EF6 event is written to.</p>
+</dd>
+    <dt><code>excludedParameterNames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>Parameter names whose values are redacted in logged commands. Matching is
+case-insensitive and ADO.NET-prefix-tolerant.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_System_Collections_Generic_IEnumerable_System_String___examples">Examples</h4>
+  <pre><code class="lang-csharp">EntityFramework6Logging.AddLoggingInterceptors(logger, new[] { "password" });</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown when <code class="paramref">logger</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors*" data-overload></a>
 
   <h3 id="Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_System_Collections_Generic_IEnumerable_System_String__Microsoft_Extensions_Logging_LogLevel_" data-uid="Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,System.Collections.Generic.IEnumerable{System.String},Microsoft.Extensions.Logging.LogLevel)">
-  AddLoggingInterceptors(ILogger, IEnumerable&lt;string&gt;?, LogLevel)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.3.1/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L45"><i class="bi bi-code-slash"></i></a>
+    <span dir="auto">AddLoggingInterceptors(ILogger, IEnumerable&lt;string&gt;?, LogLevel)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L116"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Registers command, connection, and transaction logging interceptors for the given
@@ -164,7 +319,7 @@ once with the same <code class="paramref">logger</code> instance — repeat call
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void AddLoggingInterceptors(ILogger logger, IEnumerable&lt;string&gt;? excludedParameterNames = null, LogLevel level = LogLevel.Information)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void AddLoggingInterceptors(ILogger logger, IEnumerable&lt;string&gt;? excludedParameterNames, LogLevel level)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -178,7 +333,7 @@ case-insensitive and ADO.NET-prefix-tolerant. When <a href="https://learn.micros
 redacted.</p>
 </dd>
     <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.loglevel">LogLevel</a></dt>
-    <dd><p>The level every non-error event is logged at. Defaults to <code>LogLevel.Information</code>.</p>
+    <dd><p>The level every non-error event is logged at.</p>
 </dd>
   </dl>
 
@@ -203,7 +358,7 @@ redacted.</p>
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.3.1/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L23" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/src/Wolfgang.Extensions.Logging.Data.EntityFramework6/EntityFramework6Logging.cs/#L28" class="edit-link">Edit this page</a>
         </div>
 
 

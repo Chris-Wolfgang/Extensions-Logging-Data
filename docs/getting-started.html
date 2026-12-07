@@ -16,17 +16,23 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.3.1/docfx_project/docs/getting-started.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/docfx_project/docs/getting-started.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -75,10 +81,12 @@
 
 <p>This guide will help you quickly get up and running with Wolfgang.Extensions.Logging.Data.</p>
 <h2 id="prerequisites">Prerequisites</h2>
-<!-- List any prerequisites needed. For example:
-- .NET 8.0 or later
-- Visual Studio 2022 or Visual Studio Code
--->
+<ul>
+<li>An application that logs through <code>Microsoft.Extensions.Logging</code> (any <code>ILogger</code> or <code>ILogger&lt;T&gt;</code>).</li>
+<li>A target framework the package supports: .NET Framework 4.6.2+, .NET Standard 2.0 / 2.1 hosts, .NET 10 or .NET 11.</li>
+<li>Any ADO.NET provider (<code>System.Data.SqlClient</code>, <code>Microsoft.Data.SqlClient</code>, <code>Microsoft.Data.Sqlite</code>, Npgsql, ...).
+The methods take the provider-neutral <code>DbConnection</code> and <code>DbCommand</code> base types.</li>
+</ul>
 <h2 id="installation">Installation</h2>
 <h3 id="via-nuget-package-manager">Via NuGet Package Manager</h3>
 <pre><code class="lang-bash">dotnet add package Wolfgang.Extensions.Logging.Data
@@ -87,22 +95,55 @@
 <pre><code class="lang-powershell">Install-Package Wolfgang.Extensions.Logging.Data
 </code></pre>
 <h2 id="quick-start">Quick Start</h2>
-<!-- Add a quick start example. For example: -->
-<pre><code class="lang-csharp">// Add your quick start code example here
-// This should show the simplest way to use your library
-
+<pre><code class="lang-csharp">using System.Data.SqlClient;
+using Microsoft.Extensions.Logging;
 using Wolfgang.Extensions.Logging.Data;
 
-// Example usage
+ILogger logger = /* ... your DI-resolved ILogger ... */;
+
+using var connection = new SqlConnection(connectionString);
+await connection.OpenAsync();
+
+// Logs one structured entry: ConnectionType, Database, DataSource,
+// ServerVersion, State, ConnectionTimeout, ConnectionString - with
+// password, token and other secret keys removed before the entry is written.
+logger.LogDbConnection(connection);
+
+// A different level than the default Information:
+logger.LogDbConnection(connection, LogLevel.Debug);
+</code></pre>
+<p>Log a command and its parameters, redacting the ones you name:</p>
+<pre><code class="lang-csharp">using var command = connection.CreateCommand();
+command.CommandText = &quot;UPDATE Users SET PasswordHash = @hash WHERE Id = @id&quot;;
+// ... add @hash and @id parameters ...
+
+logger.LogDbCommand(command, new[] { &quot;hash&quot; });
+</code></pre>
+<p>Excluded names are matched case-insensitively and with or without the provider prefix (<code>@</code>, <code>:</code>, <code>?</code>).</p>
+<h3 id="entity-framework-6">Entity Framework 6</h3>
+<p>The optional <code>Wolfgang.Extensions.Logging.Data.EntityFramework6</code> package logs every EF6 command,
+connection and transaction event with no per-query call sites. Register once at startup:</p>
+<pre><code class="lang-csharp">EntityFramework6Logging.AddLoggingInterceptors(
+    logger,
+    excludedParameterNames: new[] { &quot;password&quot; },
+    level: LogLevel.Information);
 </code></pre>
 <h2 id="next-steps">Next Steps</h2>
 <ul>
 <li>Explore the <a href="../api/index.html">API Reference</a> for detailed documentation</li>
 <li>Read the <a href="introduction.html">Introduction</a> to learn more about Wolfgang.Extensions.Logging.Data</li>
-<li>Check out example projects in the <a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data">GitHub repository</a></li>
+<li>Browse the source and tests in the <a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data">GitHub repository</a></li>
 </ul>
 <h2 id="common-issues">Common Issues</h2>
-<!-- Add common issues and their solutions here -->
+<ul>
+<li><strong>Nothing is logged.</strong> Every method checks <code>logger.IsEnabled(level)</code> first and does no work when the
+level is disabled. Check the minimum level configured for the logger's category.</li>
+<li><strong>The anonymous-object <code>LogCommandText</code> overload warns in a trimmed or Native AOT app.</strong> It reflects over
+the object's properties and is marked <code>[RequiresUnreferencedCode]</code>. Pass an
+<code>IReadOnlyDictionary&lt;string, object?&gt;</code> instead, or use <code>LogDbCommand</code>.</li>
+<li><strong>EF6 entries appear twice.</strong> <code>DbInterception.Add</code> is process-global. Calling <code>AddLoggingInterceptors</code>
+again with the same logger instance is a no-op, but registering two different loggers logs to both.</li>
+</ul>
 <h2 id="additional-resources">Additional Resources</h2>
 <ul>
 <li><a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data">GitHub Repository</a></li>
@@ -113,7 +154,7 @@ using Wolfgang.Extensions.Logging.Data;
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.3.1/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/Extensions-Logging-Data/blob/v0.4.0/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

@@ -1,30 +1,86 @@
 Summary
-  Generated on: 8/21/2026 - 1:10:24 PM
-  Coverage date: 8/21/2026 - 1:10:15 PM - 8/21/2026 - 1:10:19 PM
-  Parser: MultiReport (4x Cobertura)
-  Assemblies: 2
-  Classes: 6
-  Files: 6
-  Line coverage: 98.7%
-  Covered lines: 230
-  Uncovered lines: 3
-  Coverable lines: 233
-  Total lines: 1075
-  Branch coverage: 89.6% (95 of 106)
-  Covered branches: 95
-  Total branches: 106
-  Method coverage: 98.6% (74 of 75)
-  Full method coverage: 97.3% (73 of 75)
-  Covered methods: 74
-  Fully covered methods: 73
-  Total methods: 75
+  Generated on: 12/7/2026 - 11:39:12 PM
+  Coverage date: 12/7/2026 - 11:39:07 PM - 12/7/2026 - 11:39:10 PM
+  Parser: MultiReport (5x Cobertura)
+  Assemblies: 7
+  Classes: 52
+  Files: 28
+  Line coverage: 99.9%
+  Covered lines: 2387
+  Uncovered lines: 1
+  Coverable lines: 2388
+  Total lines: 5367
+  Branch coverage: 86.9% (247 of 284)
+  Covered branches: 247
+  Total branches: 284
+  Method coverage: 100% (568 of 568)
+  Full method coverage: 99.8% (567 of 568)
+  Covered methods: 568
+  Fully covered methods: 567
+  Total methods: 568
 
-Wolfgang.Extensions.Logging.Data                                                    97.6%
-  Wolfgang.Extensions.Logging.Data.DbCommandLoggerExtensions                        96.6%
-  Wolfgang.Extensions.Logging.Data.DbConnectionLoggerExtensions                      100%
+Wolfgang.Extensions.Logging.Data                                                                    99.4%
+  Wolfgang.Extensions.Logging.Data.DbCommandLoggerExtensions                                        99.2%
+  Wolfgang.Extensions.Logging.Data.DbConnectionLoggerExtensions                                      100%
 
-Wolfgang.Extensions.Logging.Data.EntityFramework6                                    100%
-  Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging          100%
-  Wolfgang.Extensions.Logging.Data.EntityFramework6.LoggingCommandInterceptor        100%
-  Wolfgang.Extensions.Logging.Data.EntityFramework6.LoggingConnectionInterceptor     100%
-  Wolfgang.Extensions.Logging.Data.EntityFramework6.LoggingTransactionInterceptor    100%
+Wolfgang.Extensions.Logging.Data.EntityFramework6                                                    100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging                          100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.LoggingCommandInterceptor                        100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.LoggingConnectionInterceptor                     100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.LoggingTransactionInterceptor                    100%
+
+Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit                                         100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit.EntityFramework6LoggingTests          100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit.LoggingCommandInterceptorTests        100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit.LoggingConnectionInterceptorTests     100%
+  Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit.LoggingTransactionInterceptorTests    100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.FakeDbDoublesTests                                     100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.RecordingLoggerTests                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbCommand                              100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbConnection                           100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbParameter                            100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbParameterCollection                  100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.LogEntry                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.RecordingLogger                            100%
+
+Wolfgang.Extensions.Logging.Data.Tests.Docs                                                          100%
+  Wolfgang.Extensions.Logging.Data.Tests.Docs.DocExampleCompilationTests                             100%
+
+Wolfgang.Extensions.Logging.Data.Tests.Fuzz                                                          100%
+  Wolfgang.Extensions.Logging.Data.Tests.Fuzz.CapturingLogger                                        100%
+  Wolfgang.Extensions.Logging.Data.Tests.Fuzz.CommandRedactionFuzzTests                              100%
+  Wolfgang.Extensions.Logging.Data.Tests.Fuzz.FakeDbConnection                                       100%
+  Wolfgang.Extensions.Logging.Data.Tests.Fuzz.RedactionFuzzTests                                     100%
+  Wolfgang.Extensions.Logging.Data.Tests.Fuzz.TestDoublesTests                                       100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.FakeDbDoublesTests                                     100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.RecordingLoggerTests                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbCommand                              100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbConnection                           100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbParameter                            100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbParameterCollection                  100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.LogEntry                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.RecordingLogger                            100%
+
+Wolfgang.Extensions.Logging.Data.Tests.Integration                                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Integration.CapturedEntry                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Integration.CapturingLoggerProvider                         100%
+  Wolfgang.Extensions.Logging.Data.Tests.Integration.DbConnectionLoggerIntegrationTests              100%
+
+Wolfgang.Extensions.Logging.Data.Tests.Unit                                                          100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.AllocationFreeHotPathTests                             100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.DbCommandLoggerExtensions_LogDbCommandTests            100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.DbCommandLoggerExtensionsTests                         100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.DbConnectionLoggerExtensionsTests                      100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.FakeDbDoublesTests                                     100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.FakeDbException                                        100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.GlobalizationInvarianceTests                           100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.ParametersWithIndexerAndWriteOnlyProperty              100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.ParametersWithReadCounter                              100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.ParametersWithThrowingGetter                           100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.RecordingLoggerTests                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbCommand                              100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbConnection                           100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbParameter                            100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.FakeDbParameterCollection                  100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.LogEntry                                   100%
+  Wolfgang.Extensions.Logging.Data.Tests.Unit.TestHelpers.RecordingLogger                            100%

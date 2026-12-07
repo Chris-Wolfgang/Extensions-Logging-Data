@@ -166,6 +166,27 @@ references:
   commentId: T:Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging
   fullName: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging
   nameWithType: EntityFramework6Logging
+- uid: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger)
+  name: AddLoggingInterceptors(ILogger)
+  href: api/Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.html#Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_
+  commentId: M:Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger)
+  fullName: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger)
+  nameWithType: EntityFramework6Logging.AddLoggingInterceptors(ILogger)
+- uid: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,Microsoft.Extensions.Logging.LogLevel)
+  name: AddLoggingInterceptors(ILogger, LogLevel)
+  href: api/Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.html#Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_Microsoft_Extensions_Logging_LogLevel_
+  commentId: M:Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,Microsoft.Extensions.Logging.LogLevel)
+  fullName: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger, Microsoft.Extensions.Logging.LogLevel)
+  nameWithType: EntityFramework6Logging.AddLoggingInterceptors(ILogger, LogLevel)
+- uid: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,System.Collections.Generic.IEnumerable{System.String})
+  name: AddLoggingInterceptors(ILogger, IEnumerable<string>)
+  href: api/Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.html#Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_System_Collections_Generic_IEnumerable_System_String__
+  commentId: M:Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,System.Collections.Generic.IEnumerable{System.String})
+  name.vb: AddLoggingInterceptors(ILogger, IEnumerable(Of String))
+  fullName: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger, System.Collections.Generic.IEnumerable<string>)
+  fullName.vb: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger, System.Collections.Generic.IEnumerable(Of String))
+  nameWithType: EntityFramework6Logging.AddLoggingInterceptors(ILogger, IEnumerable<string>)
+  nameWithType.vb: EntityFramework6Logging.AddLoggingInterceptors(ILogger, IEnumerable(Of String))
 - uid: Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.AddLoggingInterceptors(Microsoft.Extensions.Logging.ILogger,System.Collections.Generic.IEnumerable{System.String},Microsoft.Extensions.Logging.LogLevel)
   name: AddLoggingInterceptors(ILogger, IEnumerable<string>?, LogLevel)
   href: api/Wolfgang.Extensions.Logging.Data.EntityFramework6.EntityFramework6Logging.html#Wolfgang_Extensions_Logging_Data_EntityFramework6_EntityFramework6Logging_AddLoggingInterceptors_Microsoft_Extensions_Logging_ILogger_System_Collections_Generic_IEnumerable_System_String__Microsoft_Extensions_Logging_LogLevel_
