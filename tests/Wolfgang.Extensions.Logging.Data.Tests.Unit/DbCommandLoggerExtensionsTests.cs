@@ -676,9 +676,13 @@ internal sealed class ParametersWithIndexerAndWriteOnlyProperty : IHasWriteOnlyP
 /// </summary>
 internal sealed class ParametersWithThrowingGetter
 {
+    // Instance state, so the throwing getter reads like a real lazy-loading property and is not
+    // a static-property candidate (InspectCode S2325); the tests reflect over instance members.
+    private readonly string _disposedMessage = "The context has been disposed.";
+
     public int Id { get; set; }
 
-    public string Lazy => throw new InvalidOperationException("The context has been disposed.");
+    public string Lazy => throw new InvalidOperationException(_disposedMessage);
 }
 
 
