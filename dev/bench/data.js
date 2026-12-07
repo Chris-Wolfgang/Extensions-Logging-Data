@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796611047355,
+  "lastUpdate": 1796615269400,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "BenchmarkDotNet": [
@@ -2676,6 +2676,90 @@ window.BENCHMARK_DATA = {
             "value": 3503.4340273539224,
             "unit": "ns",
             "range": "± 28.781231836928423"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f378b69f44320b5a9b9a4c26f55e8a6c3bb50ef1",
+          "message": "test: mark the fake secrets in the redaction theory as test data (InspectCode S2068) (#488)\n\nFixes code-scanning alert 361 on main with a SuppressMessage on the one test method,\nthe same form the AotSmoke FakeDbConnection already uses for its fake connection string.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T22:44:32-05:00",
+          "tree_id": "ffe007eddabbe45d1ccfacde60fec9b0932136cb",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/f378b69f44320b5a9b9a4c26f55e8a6c3bb50ef1"
+        },
+        "date": 1796615268058,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger",
+            "value": 341.8883713086446,
+            "unit": "ns",
+            "range": "± 4.110325435094568"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger_NoExclusions",
+            "value": 292.36303965250653,
+            "unit": "ns",
+            "range": "± 1.1853547210117539"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger",
+            "value": 522.0218807856241,
+            "unit": "ns",
+            "range": "± 10.855772918085174"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger_NoExclusions",
+            "value": 413.83336702982587,
+            "unit": "ns",
+            "range": "± 5.071164937152417"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_EnabledLogger",
+            "value": 497.67218112945557,
+            "unit": "ns",
+            "range": "± 1.2739307933844244"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_DisabledLogger_FastPath",
+            "value": 0.019340113426248234,
+            "unit": "ns",
+            "range": "± 0.007720691423846731"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_DisabledLogger_FastPath",
+            "value": 0.002494523301720619,
+            "unit": "ns",
+            "range": "± 0.00406717568391724"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_DisabledLogger_FastPath",
+            "value": 0.018413578470547993,
+            "unit": "ns",
+            "range": "± 0.018359733378289705"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_FullWork",
+            "value": 3768.0225677490234,
+            "unit": "ns",
+            "range": "± 31.81612169992489"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_ExplicitDebugLevel",
+            "value": 3738.4794476826987,
+            "unit": "ns",
+            "range": "± 10.798952146467377"
           }
         ]
       }
