@@ -2,6 +2,11 @@
 
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
+    <!-- The net8.0 slot is deliberate: it is the only place the combination a net8.0 consumer
+         gets (the library's netstandard2.1 asset over Microsoft.Extensions.Logging 11.0.0, which
+         declares net8.0 untested) is exercised. Those packages' .targets warn about it on every
+         build; the slot exists to test exactly that, so the warnings are suppressed here. -->
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
 
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>

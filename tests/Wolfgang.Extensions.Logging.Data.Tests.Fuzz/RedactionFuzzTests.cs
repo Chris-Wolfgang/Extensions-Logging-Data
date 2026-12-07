@@ -56,7 +56,7 @@ public class RedactionFuzzTests
 
 
     [Fact]
-    public void LogDbConnection_never_logs_the_password_of_a_well_formed_connection_string()
+    public void LogDbConnection_when_connection_string_is_well_formed_never_logs_the_password()
     {
         Gen
             .Select
@@ -91,7 +91,7 @@ public class RedactionFuzzTests
 
 
     [Fact]
-    public void LogDbConnection_never_throws_on_an_arbitrary_connection_string()
+    public void LogDbConnection_when_connection_string_is_arbitrary_never_throws()
     {
         Gen.String[0, 200]
             .Sample
@@ -113,7 +113,7 @@ public class RedactionFuzzTests
 
 
     [Fact]
-    public void LogCommandText_redacts_every_excluded_parameter_and_only_those()
+    public void LogCommandText_when_parameters_are_excluded_redacts_every_excluded_parameter_and_only_those()
     {
         Gen
             .Select
