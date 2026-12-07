@@ -49,3 +49,6 @@ dotnet_diagnostic.xUnit2013.severity = none
 
 # CA1032: Implement standard exception constructors — test-double exceptions only need the constructors the tests use
 dotnet_diagnostic.CA1032.severity = none
+
+# RCS1194: Implement exception constructors (Roslynator twin of CA1032) — same reason: test-double exceptions only need the constructors the tests use, and unused ones would fail the 100% test-assembly coverage gate
+dotnet_diagnostic.RCS1194.severity = none
