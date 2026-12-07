@@ -46,3 +46,6 @@ dotnet_diagnostic.S1144.severity = none
 
 # xUnit2013: Use Assert.Single instead of Assert.Equal for collection size
 dotnet_diagnostic.xUnit2013.severity = none
+
+# CA1032: Implement standard exception constructors — test-double exceptions only need the constructors the tests use
+dotnet_diagnostic.CA1032.severity = none
