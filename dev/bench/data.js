@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796609793553,
+  "lastUpdate": 1796611047355,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "BenchmarkDotNet": [
@@ -2592,6 +2592,90 @@ window.BENCHMARK_DATA = {
             "value": 2372.907413482666,
             "unit": "ns",
             "range": "± 20.594603619187225"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c8cf4a12f1230abcc6e234b6f4d0399e28b7b039",
+          "message": "ci: fix the benchmark-action pin comment version (#464) (#481)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T21:34:12-05:00",
+          "tree_id": "95ce8ec3bd18e0672093339f8c5bac7ee94a2c1e",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/c8cf4a12f1230abcc6e234b6f4d0399e28b7b039"
+        },
+        "date": 1796611045984,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger",
+            "value": 404.0259812672933,
+            "unit": "ns",
+            "range": "± 4.801375738283799"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger_NoExclusions",
+            "value": 287.8843179543813,
+            "unit": "ns",
+            "range": "± 1.217772499604811"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger",
+            "value": 487.44743728637695,
+            "unit": "ns",
+            "range": "± 11.650178560745134"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger_NoExclusions",
+            "value": 403.4409206708272,
+            "unit": "ns",
+            "range": "± 4.740837751751995"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_EnabledLogger",
+            "value": 508.6556514104207,
+            "unit": "ns",
+            "range": "± 6.495232959906462"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_DisabledLogger_FastPath",
+            "value": 0.014095751568675041,
+            "unit": "ns",
+            "range": "± 0.005273599001049296"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_DisabledLogger_FastPath",
+            "value": 0.002217065542936325,
+            "unit": "ns",
+            "range": "± 0.0028634912011883985"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_DisabledLogger_FastPath",
+            "value": 0,
+            "unit": "ns",
+            "range": "± 0"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_FullWork",
+            "value": 3494.6951700846353,
+            "unit": "ns",
+            "range": "± 41.235807162965294"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_ExplicitDebugLevel",
+            "value": 3503.4340273539224,
+            "unit": "ns",
+            "range": "± 28.781231836928423"
           }
         ]
       }
