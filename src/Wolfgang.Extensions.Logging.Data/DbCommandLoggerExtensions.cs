@@ -468,7 +468,9 @@ public static class DbCommandLoggerExtensions
     /// <summary>
     /// Reads the name/value pairs of a <see cref="DbParameterCollection"/> into a dictionary,
     /// preserving each parameter's declared name (prefix and all) so the rendered output matches
-    /// the command text. The last value wins if a name appears more than once.
+    /// the command text. The last value wins if a name appears more than once. A parameter with
+    /// no name (a positional <c>?</c> marker) is keyed by its 1-based position: <c>?1</c>,
+    /// <c>?2</c>, and so on.
     /// </summary>
     /// <param name="parameters">The parameter collection to read. Must not be <see langword="null"/>.</param>
     /// <returns>A dictionary of parameter name to value, with <see cref="DBNull"/> normalized to <see langword="null"/>.</returns>
@@ -481,9 +483,17 @@ public static class DbCommandLoggerExtensions
         }
 
         var result = new Dictionary<string, object?>(parameters.Count, StringComparer.Ordinal);
+        var position = 0;
         foreach (DbParameter parameter in parameters)
         {
-            result[parameter.ParameterName] = parameter.Value is DBNull ? null : parameter.Value;
+            position++;
+
+            // Positional parameters (ODBC, OleDb, SQLite `?` markers) have no name. Keying them
+            // all by "" would keep only the last value, so each gets its 1-based position.
+            var name = string.IsNullOrEmpty(parameter.ParameterName)
+                ? "?" + position.ToString(CultureInfo.InvariantCulture)
+                : parameter.ParameterName;
+            result[name] = parameter.Value is DBNull ? null : parameter.Value;
         }
 
         return result;
