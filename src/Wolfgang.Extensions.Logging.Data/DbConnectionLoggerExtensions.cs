@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
@@ -166,15 +165,15 @@ public static class DbConnectionLoggerExtensions
             return UnparseableConnectionStringPlaceholder;
         }
 
-        // Collect first: the key collection cannot change while it is enumerated.
-        var secretKeys = new List<string>();
-        foreach (string key in builder.Keys)
-        {
-            if (IsSecretKey(key))
-            {
-                secretKeys.Add(key);
-            }
-        }
+        // Collect first: the key collection cannot change while it is enumerated. Keys never
+        // returns null, but some reference assemblies annotate it as nullable, so the empty
+        // fallback keeps the analyzers quiet (InspectCode PossibleNullReferenceException).
+        // Keys is a non-generic ICollection; OfType<string> types it without a cast.
+        // Stryker disable once NullCoalescing : equivalent mutant; the fallback is never reached.
+        var secretKeys = (builder.Keys ?? Array.Empty<string>())
+            .OfType<string>()
+            .Where(IsSecretKey)
+            .ToList();
 
         foreach (var key in secretKeys)
         {
