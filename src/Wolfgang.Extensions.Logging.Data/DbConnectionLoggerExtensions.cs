@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Linq;
 using Microsoft.Extensions.Logging;
 
 namespace Wolfgang.Extensions.Logging.Data;
@@ -196,15 +197,7 @@ public static class DbConnectionLoggerExtensions
     /// <returns><see langword="true"/> when the key holds a secret.</returns>
     internal static bool IsSecretKey(string key)
     {
-        foreach (var marker in SecretKeyMarkers)
-        {
-            if (key.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return SecretKeyMarkers.Any(marker => key.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0);
     }
 
 
