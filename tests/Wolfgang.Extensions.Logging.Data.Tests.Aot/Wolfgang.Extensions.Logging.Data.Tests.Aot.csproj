@@ -30,7 +30,7 @@
          attribute configuration are resolved at build time, so nothing needs reflection at
          run time. The plain xunit.v3 package is reflection-based and cannot run under
          Native AOT. -->
-    <PackageReference Include="xunit.v3.aot" Version="4.0.3" />
+    <PackageReference Include="xunit.v3.aot" Version="4.0.4" />
   </ItemGroup>
 
   <ItemGroup>
