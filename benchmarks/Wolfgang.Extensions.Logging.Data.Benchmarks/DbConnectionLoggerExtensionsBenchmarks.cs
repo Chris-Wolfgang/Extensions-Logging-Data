@@ -91,9 +91,9 @@ public class DbConnectionLoggerExtensionsBenchmarks
     /// Minimal DbConnection used only as a benchmark input. Implements the
     /// handful of properties LogDbConnection reads (ConnectionString,
     /// Database, DataSource, State, ConnectionTimeout) with canned values
-    /// representative of a typical SQL connection. ServerVersion throws
-    /// InvalidOperationException so the TryGetServerVersion catch branch is
-    /// exercised at least sometimes.
+    /// representative of a typical SQL connection. State is always Closed, so
+    /// LogDbConnection never reads ServerVersion; the override throws only
+    /// because DbConnection requires one.
     /// </summary>
     private sealed class SampleDbConnection : DbConnection
     {
