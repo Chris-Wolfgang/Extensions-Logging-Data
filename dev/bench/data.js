@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796615269400,
+  "lastUpdate": 1796665516799,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "BenchmarkDotNet": [
@@ -2760,6 +2760,90 @@ window.BENCHMARK_DATA = {
             "value": 3738.4794476826987,
             "unit": "ns",
             "range": "± 10.798952146467377"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "45bbc023914e6ad941706eb8efd248abad84f762",
+          "message": "Release v0.4.0 — Data 0.4.0 + EF6 0.3.0 (explicit EF6 overloads, net11.0, redaction fixes) (#497)\n\n* release: v0.4.0\n\nWolfgang.Extensions.Logging.Data 0.3.1 -> 0.4.0 and\nWolfgang.Extensions.Logging.Data.EntityFramework6 0.2.1 -> 0.3.0.\nBoth packages have src changes since v0.3.1; 0.x policy gives each a\nMINOR bump (EF6 also gains three explicit AddLoggingInterceptors\noverloads). EF6 PublicAPI.Unshipped folded into Shipped; changelog\nfragments assembled into CHANGELOG.md.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: re-run checks with the no-changelog label\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T12:41:16-05:00",
+          "tree_id": "9db09cc9053a1cf35099e6396d8b871500802bb0",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/45bbc023914e6ad941706eb8efd248abad84f762"
+        },
+        "date": 1796665515326,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger",
+            "value": 303.6501064300537,
+            "unit": "ns",
+            "range": "± 0.6450815104215786"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger_NoExclusions",
+            "value": 251.7243940035502,
+            "unit": "ns",
+            "range": "± 1.3773550835793826"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger",
+            "value": 439.2945432662964,
+            "unit": "ns",
+            "range": "± 0.8304490905274214"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger_NoExclusions",
+            "value": 354.2822581926982,
+            "unit": "ns",
+            "range": "± 0.6615698796120899"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_EnabledLogger",
+            "value": 434.6362584431966,
+            "unit": "ns",
+            "range": "± 1.1975663883253294"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_DisabledLogger_FastPath",
+            "value": 0.01494823582470417,
+            "unit": "ns",
+            "range": "± 0.009267505481383581"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_DisabledLogger_FastPath",
+            "value": 0,
+            "unit": "ns",
+            "range": "± 0"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_DisabledLogger_FastPath",
+            "value": 0.0008706419418255488,
+            "unit": "ns",
+            "range": "± 0.00019112466039672375"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_FullWork",
+            "value": 3054.394358317057,
+            "unit": "ns",
+            "range": "± 3.8675022233759475"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_ExplicitDebugLevel",
+            "value": 3084.7062492370605,
+            "unit": "ns",
+            "range": "± 8.474114955244689"
           }
         ]
       }
