@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data.Common;
 using System.Globalization;
 using System.Threading;
@@ -103,7 +104,7 @@ public class GlobalizationInvarianceTests
     [InlineData("ar-SA")]
     [InlineData("ja-JP")]
     [InlineData("")]
-    public void LogCommandText_renders_parameter_values_with_invariant_culture(string cultureName)
+    public void LogCommandText_when_current_culture_varies_renders_parameter_values_with_invariant_culture(string cultureName)
     {
         using var _ = WithCurrentCulture(cultureName);
 
@@ -113,7 +114,12 @@ public class GlobalizationInvarianceTests
         logger.LogCommandText
         (
             "INSERT ...",
-            new { ratio = 1.5, amount = 1234.56m, when }
+            new Dictionary<string, object?>
+            {
+                ["ratio"] = 1.5,
+                ["amount"] = 1234.56m,
+                ["when"] = when
+            }
         );
 
         var rendered = (string)Assert.Single(logger.Entries).GetValue("Parameters")!;

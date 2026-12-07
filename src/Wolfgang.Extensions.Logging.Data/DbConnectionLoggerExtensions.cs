@@ -212,9 +212,13 @@ public static class DbConnectionLoggerExtensions
         {
             return connection.ServerVersion;
         }
+        // ServerVersion is optional diagnostic data: a closed-under-us connection throws
+        // InvalidOperationException, a provider or wrapper that does not implement the abstract
+        // getter throws NotSupportedException / NotImplementedException, and a dropped connection
+        // can surface a DbException. None of them may escape a logging call.
         // Stryker disable once Block : equivalent mutant. Removing this block makes the method
         // fall through to Stryker's injected `return default;`, which is the same null.
-        catch (InvalidOperationException)
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException or NotImplementedException or DbException)
         {
             return null;
         }

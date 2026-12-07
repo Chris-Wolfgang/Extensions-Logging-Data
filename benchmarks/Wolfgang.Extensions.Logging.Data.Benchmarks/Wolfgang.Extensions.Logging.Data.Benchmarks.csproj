@@ -14,8 +14,10 @@
 
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
-    <!-- SqliteCommand: a real DbCommand for the LogDbCommand benchmarks, usable without a connection. -->
+    <!-- No benchmark source uses Roslyn. Dependabot (#397) added this direct reference to lift
+         BenchmarkDotNet's transitive Microsoft.CodeAnalysis.CSharp, so it stays as a version pin. -->
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <!-- SqliteCommand: a real DbCommand for the LogDbCommand benchmarks, usable without a connection. -->
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
