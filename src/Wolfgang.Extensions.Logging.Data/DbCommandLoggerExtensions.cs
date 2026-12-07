@@ -186,7 +186,11 @@ public static class DbCommandLoggerExtensions
     /// <param name="commandText">The SQL command text.</param>
     /// <param name="parameters">
     /// An object whose public readable properties become the command parameters — e.g.
-    /// <c>new { id = 1, name = "abc" }</c>.
+    /// <c>new { id = 1, name = "abc" }</c>. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
     /// </param>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="logger"/>, <paramref name="commandText"/>, or
@@ -203,7 +207,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), Array.Empty<string>(), LogLevel.Information);
+        LogObjectCommandText(logger, commandText, parameters, Array.Empty<string>(), LogLevel.Information);
     }
 
 
@@ -214,7 +218,13 @@ public static class DbCommandLoggerExtensions
     /// </summary>
     /// <param name="logger">The logger to write to.</param>
     /// <param name="commandText">The SQL command text.</param>
-    /// <param name="parameters">An object whose public readable properties become the command parameters.</param>
+    /// <param name="parameters">
+    /// An object whose public readable properties become the command parameters. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
+    /// </param>
     /// <param name="level">The log level to write the entry at.</param>
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="logger"/>, <paramref name="commandText"/>, or
@@ -223,7 +233,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters, LogLevel level)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), Array.Empty<string>(), level);
+        LogObjectCommandText(logger, commandText, parameters, Array.Empty<string>(), level);
     }
 
 
@@ -235,7 +245,13 @@ public static class DbCommandLoggerExtensions
     /// </summary>
     /// <param name="logger">The logger to write to.</param>
     /// <param name="commandText">The SQL command text.</param>
-    /// <param name="parameters">An object whose public readable properties become the command parameters.</param>
+    /// <param name="parameters">
+    /// An object whose public readable properties become the command parameters. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
+    /// </param>
     /// <param name="excludedParameterNames">
     /// Parameter names whose values should be redacted. Matching is case-insensitive and
     /// prefix-tolerant (<c>@name</c>, <c>:name</c>, <c>?name</c>, <c>name</c> are equivalent).
@@ -248,7 +264,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters, IEnumerable<string> excludedParameterNames)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), excludedParameterNames, LogLevel.Information);
+        LogObjectCommandText(logger, commandText, parameters, excludedParameterNames, LogLevel.Information);
     }
 
 
@@ -260,7 +276,13 @@ public static class DbCommandLoggerExtensions
     /// </summary>
     /// <param name="logger">The logger to write to.</param>
     /// <param name="commandText">The SQL command text.</param>
-    /// <param name="parameters">An object whose public readable properties become the command parameters.</param>
+    /// <param name="parameters">
+    /// An object whose public readable properties become the command parameters. A dictionary
+    /// (<see cref="IReadOnlyDictionary{TKey, TValue}"/> or <see cref="IDictionary{TKey, TValue}"/>
+    /// of <see cref="string"/> to <see cref="object"/>, such as an <c>ExpandoObject</c>, or any
+    /// non-generic <see cref="System.Collections.IDictionary"/>, such as
+    /// <c>Dictionary&lt;string, string&gt;</c>) is read as its key/value pairs instead.
+    /// </param>
     /// <param name="excludedParameterNames">
     /// Parameter names whose values should be redacted. Matching is case-insensitive and
     /// prefix-tolerant (<c>@name</c>, <c>:name</c>, <c>?name</c>, <c>name</c> are equivalent).
@@ -274,7 +296,7 @@ public static class DbCommandLoggerExtensions
     [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
     public static void LogCommandText(this ILogger logger, string commandText, object parameters, IEnumerable<string> excludedParameterNames, LogLevel level)
     {
-        LogCommandText(logger, commandText, ToDictionary(parameters), excludedParameterNames, level);
+        LogObjectCommandText(logger, commandText, parameters, excludedParameterNames, level);
     }
 
 
@@ -382,6 +404,49 @@ public static class DbCommandLoggerExtensions
 
 
     /// <summary>
+    /// Shared body of the anonymous-object overloads: validates every argument and checks
+    /// <c>ILogger.IsEnabled</c> before reflecting over <paramref name="parameters"/>, so a
+    /// disabled level costs no reflection and no allocation.
+    /// </summary>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when <paramref name="logger"/>, <paramref name="commandText"/>,
+    /// <paramref name="parameters"/>, or <paramref name="excludedParameterNames"/> is
+    /// <see langword="null"/>.
+    /// </exception>
+    [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
+    private static void LogObjectCommandText(ILogger logger, string commandText, object parameters, IEnumerable<string> excludedParameterNames, LogLevel level)
+    {
+        if (logger is null)
+        {
+            throw new ArgumentNullException(nameof(logger));
+        }
+
+        if (commandText is null)
+        {
+            throw new ArgumentNullException(nameof(commandText));
+        }
+
+        if (parameters is null)
+        {
+            throw new ArgumentNullException(nameof(parameters));
+        }
+
+        if (excludedParameterNames is null)
+        {
+            throw new ArgumentNullException(nameof(excludedParameterNames));
+        }
+
+        if (!logger.IsEnabled(level))
+        {
+            return;
+        }
+
+        WriteCommandEntry(logger, commandText, ToDictionary(parameters), excludedParameterNames, level);
+    }
+
+
+
+    /// <summary>
     /// Renders the parameters and writes the entry. Callers have already validated every
     /// argument and checked <c>ILogger.IsEnabled</c>, so this does neither.
     /// </summary>
@@ -403,7 +468,9 @@ public static class DbCommandLoggerExtensions
     /// <summary>
     /// Reads the name/value pairs of a <see cref="DbParameterCollection"/> into a dictionary,
     /// preserving each parameter's declared name (prefix and all) so the rendered output matches
-    /// the command text. The last value wins if a name appears more than once.
+    /// the command text. The last value wins if a name appears more than once. A parameter with
+    /// no name (a positional <c>?</c> marker) is keyed by its 1-based position: <c>?1</c>,
+    /// <c>?2</c>, and so on.
     /// </summary>
     /// <param name="parameters">The parameter collection to read. Must not be <see langword="null"/>.</param>
     /// <returns>A dictionary of parameter name to value, with <see cref="DBNull"/> normalized to <see langword="null"/>.</returns>
@@ -416,9 +483,17 @@ public static class DbCommandLoggerExtensions
         }
 
         var result = new Dictionary<string, object?>(parameters.Count, StringComparer.Ordinal);
+        var position = 0;
         foreach (DbParameter parameter in parameters)
         {
-            result[parameter.ParameterName] = parameter.Value is DBNull ? null : parameter.Value;
+            position++;
+
+            // Positional parameters (ODBC, OleDb, SQLite `?` markers) have no name. Keying them
+            // all by "" would keep only the last value, so each gets its 1-based position.
+            var name = string.IsNullOrEmpty(parameter.ParameterName)
+                ? "?" + position.ToString(CultureInfo.InvariantCulture)
+                : parameter.ParameterName;
+            result[name] = parameter.Value is DBNull ? null : parameter.Value;
         }
 
         return result;
@@ -449,6 +524,30 @@ public static class DbCommandLoggerExtensions
             return dictionary;
         }
 
+        // Dictionary-shaped parameter bags that are not IReadOnlyDictionary<string, object?>
+        // (it is not covariant): ExpandoObject implements only IDictionary<string, object>, and
+        // Dictionary<string, string> / Dictionary<string, int> / Hashtable implement the
+        // non-generic IDictionary. Reflecting over them would log the collection's own
+        // properties (Count, Keys, Comparer) instead of the parameters.
+        if (parameters is IDictionary<string, object?> genericDictionary)
+        {
+            return new Dictionary<string, object?>(genericDictionary, StringComparer.Ordinal);
+        }
+
+        if (parameters is System.Collections.IDictionary nonGenericDictionary)
+        {
+            var copy = new Dictionary<string, object?>(nonGenericDictionary.Count, StringComparer.Ordinal);
+            foreach (System.Collections.DictionaryEntry entry in nonGenericDictionary)
+            {
+                // Dictionary keys are never null, so Convert.ToString never returns null here; the
+                // fallback is for the nullable annotation only.
+                // Stryker disable once String : equivalent mutant; the fallback is never reached.
+                copy[Convert.ToString(entry.Key, CultureInfo.InvariantCulture) ?? string.Empty] = entry.Value;
+            }
+
+            return copy;
+        }
+
         var reader = PropertyReaderCache.GetOrAdd(parameters.GetType(), BuildPropertyReader);
         return reader(parameters);
     }
@@ -472,11 +571,31 @@ public static class DbCommandLoggerExtensions
             var result = new Dictionary<string, object?>(properties.Length, StringComparer.Ordinal);
             foreach (var property in properties)
             {
-                result[property.Name] = property.GetValue(instance);
+                result[property.Name] = ReadProperty(property, instance);
             }
 
             return result;
         };
+    }
+
+
+
+    /// <summary>
+    /// Reads one property for logging. A getter that throws (a lazy-loading entity, a property
+    /// that validates state) must not make the logging call throw, so its value is rendered as
+    /// <c>&lt;error: ExceptionType&gt;</c> instead.
+    /// </summary>
+    [RequiresUnreferencedCode(ReflectionParametersTrimMessage)]
+    private static object? ReadProperty(PropertyInfo property, object instance)
+    {
+        try
+        {
+            return property.GetValue(instance);
+        }
+        catch (TargetInvocationException ex)
+        {
+            return "<error: " + (ex.InnerException ?? ex).GetType().Name + ">";
+        }
     }
 
 

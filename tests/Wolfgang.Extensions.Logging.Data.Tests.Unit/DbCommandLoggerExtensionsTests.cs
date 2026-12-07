@@ -57,6 +57,66 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
+    public void LogCommandText_dict_when_excludedParameterNames_is_null_names_excludedParameterNames_in_the_exception()
+    {
+        var logger = new RecordingLogger();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", SampleParameters(), (IEnumerable<string>)null!));
+
+        Assert.Equal("excludedParameterNames", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_excludedParameterNames_is_null_names_excludedParameterNames_in_the_exception()
+    {
+        var logger = new RecordingLogger();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", new { id = 1 }, (IEnumerable<string>)null!));
+
+        Assert.Equal("excludedParameterNames", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_logger_is_null_names_logger_in_the_exception()
+    {
+        ILogger logger = null!;
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", new { id = 1 }));
+
+        Assert.Equal("logger", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_commandText_is_null_names_commandText_in_the_exception()
+    {
+        var logger = new RecordingLogger();
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText(null!, new { id = 1 }));
+
+        Assert.Equal("commandText", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_object_when_parameters_is_null_and_level_is_disabled_still_throws()
+    {
+        var logger = new RecordingLogger { MinimumLevel = LogLevel.Warning };
+
+        var exception = Assert.Throws<ArgumentNullException>(() => logger.LogCommandText("SELECT 1", (object)null!));
+
+        Assert.Equal("parameters", exception.ParamName);
+    }
+
+
+
+    [Fact]
     public void LogCommandText_object_when_parameters_is_null_throws_ArgumentNullException()
     {
         var logger = new RecordingLogger();
@@ -248,7 +308,7 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
-    public void LogCommandText_renders_parameters_as_a_brace_wrapped_comma_separated_list()
+    public void LogCommandText_when_parameters_are_given_renders_them_as_a_brace_wrapped_comma_separated_list()
     {
         var logger = new RecordingLogger();
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal)
@@ -269,7 +329,7 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
-    public void LogCommandText_with_an_empty_parameter_name_renders_it_without_throwing()
+    public void LogCommandText_when_a_parameter_name_is_empty_renders_it_without_throwing()
     {
         var logger = new RecordingLogger();
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal)
@@ -289,7 +349,7 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
-    public void LogCommandText_object_skips_indexers_and_write_only_properties()
+    public void LogCommandText_when_object_has_indexers_or_write_only_properties_skips_them()
     {
         var logger = new RecordingLogger();
         var parameters = new ParametersWithIndexerAndWriteOnlyProperty { Id = 7, WriteOnly = "never-read" };
@@ -300,6 +360,133 @@ public class DbCommandLoggerExtensionsTests
         Assert.Equal
         (
             "{Id=7}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_log_level_is_disabled_does_not_read_the_object_parameters()
+    {
+        var logger = new RecordingLogger { MinimumLevel = LogLevel.Warning };
+        var parameters = new ParametersWithReadCounter();
+
+        logger.LogCommandText("SELECT 1", parameters);
+        logger.LogCommandText("SELECT 1", parameters, LogLevel.Debug);
+        logger.LogCommandText("SELECT 1", parameters, new[] { "id" });
+        logger.LogCommandText("SELECT 1", parameters, new[] { "id" }, LogLevel.Information);
+
+        Assert.Empty(logger.Entries);
+        Assert.Equal(0, parameters.Reads);
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_log_level_is_enabled_reads_the_object_parameters_once()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new ParametersWithReadCounter();
+
+        logger.LogCommandText("SELECT 1", parameters, LogLevel.Debug);
+
+        Assert.Single(logger.Entries);
+        Assert.Equal(1, parameters.Reads);
+    }
+
+
+
+#if NET8_0_OR_GREATER
+    [Fact]
+    public void LogCommandText_when_logger_is_disabled_and_parameters_are_an_object_does_not_allocate()
+    {
+        ILogger logger = Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+        object parameters = new { id = 42, password = "hunter2" };
+        var excluded = new[] { "password" };
+
+        for (var i = 0; i < 3; i++)
+        {
+            logger.LogCommandText("SELECT 1", parameters, excluded);
+        }
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 1000; i++)
+        {
+            logger.LogCommandText("SELECT 1", parameters, excluded);
+        }
+        var allocatedBytes = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        Assert.Equal(0, allocatedBytes);
+    }
+
+
+
+#endif
+    [Fact]
+    public void LogCommandText_when_a_property_getter_throws_renders_an_error_placeholder_for_it()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new ParametersWithThrowingGetter { Id = 7 };
+
+        logger.LogCommandText("SELECT 1", parameters);
+
+        Assert.Equal
+        (
+            "{Id=7, Lazy=<error: InvalidOperationException>}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_parameters_are_an_ExpandoObject_renders_its_members_and_redacts_excluded_ones()
+    {
+        var logger = new RecordingLogger();
+        IDictionary<string, object?> expando = new System.Dynamic.ExpandoObject();
+        expando["id"] = 1;
+        expando["password"] = "s";
+
+        logger.LogCommandText("SELECT 1", (object)expando, new[] { "password" });
+
+        Assert.Equal
+        (
+            "{id=1, password=***}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_parameters_are_a_string_to_string_dictionary_renders_its_entries_and_redacts_excluded_ones()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new Dictionary<string, string> { ["id"] = "1", ["password"] = "s" };
+
+        logger.LogCommandText("SELECT 1", parameters, new[] { "password" });
+
+        Assert.Equal
+        (
+            "{id=1, password=***}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_parameters_are_a_Hashtable_with_a_non_string_key_renders_the_key_as_invariant_text()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new System.Collections.Hashtable { [1.5] = "x" };
+
+        logger.LogCommandText("SELECT 1", parameters);
+
+        Assert.Equal
+        (
+            "{1.5=x}",
             Assert.Single(logger.Entries).GetValue("Parameters")
         );
     }
@@ -479,4 +666,37 @@ internal sealed class ParametersWithIndexerAndWriteOnlyProperty : IHasWriteOnlyP
 #pragma warning restore S2376, CA1044
 
     public int this[int index] => index;
+}
+
+
+
+/// <summary>
+/// Parameter object whose second property throws when read, like a lazy-loading entity whose
+/// context has been disposed.
+/// </summary>
+internal sealed class ParametersWithThrowingGetter
+{
+    public int Id { get; set; }
+
+    public string Lazy => throw new InvalidOperationException("The context has been disposed.");
+}
+
+
+
+/// <summary>
+/// Parameter object that counts how often its property is read, to prove the anonymous-object
+/// overloads do not reflect over it when the level is disabled.
+/// </summary>
+internal sealed class ParametersWithReadCounter
+{
+    public int Reads { get; private set; }
+
+    public int Id
+    {
+        get
+        {
+            Reads++;
+            return 1;
+        }
+    }
 }
