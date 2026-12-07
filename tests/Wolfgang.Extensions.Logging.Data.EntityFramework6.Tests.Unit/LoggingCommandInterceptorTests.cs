@@ -34,7 +34,7 @@ public class LoggingCommandInterceptorTests
 
 
     [Fact]
-    public void Constructor_enumerates_the_excluded_parameter_names_once()
+    public void Constructor_when_given_excluded_parameter_names_enumerates_them_once()
     {
         var logger = new RecordingLogger();
         var enumerations = 0;

@@ -104,7 +104,7 @@ public class GlobalizationInvarianceTests
     [InlineData("ar-SA")]
     [InlineData("ja-JP")]
     [InlineData("")]
-    public void LogCommandText_renders_parameter_values_with_invariant_culture(string cultureName)
+    public void LogCommandText_when_current_culture_varies_renders_parameter_values_with_invariant_culture(string cultureName)
     {
         using var _ = WithCurrentCulture(cultureName);
 
