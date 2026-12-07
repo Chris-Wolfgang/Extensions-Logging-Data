@@ -21,6 +21,8 @@ interceptors that call those methods for every EF6 operation.
 - `tests/Wolfgang.Extensions.Logging.Data.EntityFramework6.Tests.Unit` - unit tests for the EF6 package.
 - `tests/Wolfgang.Extensions.Logging.Data.Tests.Integration` - the real `Microsoft.Extensions.Logging` pipeline over SQLite.
 - `tests/Wolfgang.Extensions.Logging.Data.Tests.Docs` - compiles the XML-doc `<code>` examples.
+- `tests/Wolfgang.Extensions.Logging.Data.Tests.Fuzz` - property-based (CsCheck) redaction and no-throw tests.
+- `tests/Wolfgang.Extensions.Logging.Data.Tests.Aot` - the unit tests linked into a Native AOT xUnit v3 executable.
 - `tests/Wolfgang.Extensions.Logging.Data.AotSmoke` - a Native AOT console app that proves the trim-safe surface publishes.
 - `benchmarks/` - BenchmarkDotNet benchmarks (not part of the test gate).
 
