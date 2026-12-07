@@ -92,11 +92,9 @@ public class DbCommandLoggerExtensionsBenchmarks
     [Benchmark]
     public void AnonymousObject_DisabledLogger_FastPath()
     {
-        // The anonymous-object overload reflects into a dictionary BEFORE the
-        // IsEnabled check (the reflection happens in the public overload, the
-        // short-circuit in the core overload), so this measures the unavoidable
-        // reflect-even-when-disabled cost — useful for deciding whether to gate
-        // the anonymous overload behind an explicit IsEnabled at the call site.
+        // The anonymous-object overload checks IsEnabled before it reflects, so with a
+        // disabled logger the only cost left is the caller's own anonymous-object
+        // allocation on the line below.
         DisabledLogger.LogCommandText(CommandText, new { id = 42, status = "active", password = "hunter2" }, Excluded);
     }
 
