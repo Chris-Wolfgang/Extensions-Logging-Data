@@ -381,6 +381,59 @@ public class DbCommandLoggerExtensionsTests
 
 
     [Fact]
+    public void LogCommandText_when_parameters_are_an_ExpandoObject_renders_its_members_and_redacts_excluded_ones()
+    {
+        var logger = new RecordingLogger();
+        IDictionary<string, object?> expando = new System.Dynamic.ExpandoObject();
+        expando["id"] = 1;
+        expando["password"] = "s";
+
+        logger.LogCommandText("SELECT 1", (object)expando, new[] { "password" });
+
+        Assert.Equal
+        (
+            "{id=1, password=***}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_parameters_are_a_string_to_string_dictionary_renders_its_entries_and_redacts_excluded_ones()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new Dictionary<string, string> { ["id"] = "1", ["password"] = "s" };
+
+        logger.LogCommandText("SELECT 1", parameters, new[] { "password" });
+
+        Assert.Equal
+        (
+            "{id=1, password=***}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
+    public void LogCommandText_when_parameters_are_a_Hashtable_with_a_non_string_key_renders_the_key_as_invariant_text()
+    {
+        var logger = new RecordingLogger();
+        var parameters = new System.Collections.Hashtable { [1.5] = "x" };
+
+        logger.LogCommandText("SELECT 1", parameters);
+
+        Assert.Equal
+        (
+            "{1.5=x}",
+            Assert.Single(logger.Entries).GetValue("Parameters")
+        );
+    }
+
+
+
+    [Fact]
     public void LogCommandText_when_object_has_mixed_value_types_renders_each_value()
     {
         var logger = new RecordingLogger();
