@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
+Both packages get this release. `Wolfgang.Extensions.Logging.Data` moves to
+`0.4.0` and `Wolfgang.Extensions.Logging.Data.EntityFramework6` moves to
+`0.3.0`. Both are MINOR bumps: the EF6 package gains three explicit
+`AddLoggingInterceptors` overloads, and the core package gains a `net11.0`
+target plus several behaviour fixes.
+
+### Added
+
+- `Wolfgang.Extensions.Logging.Data` now sets `IsTrimmable` and `IsAotCompatible` on net10.0, so the package is marked trimmable and the trim / Native AOT analyzers check it on every build. (#304)
+- The EF6 connection interceptor's "opened" and "closed" entries now carry `{DataSource}` and `{Database}` as structured properties, and `AddLoggingInterceptors` documents that registered loggers live for the whole process. (#319)
+- `EntityFramework6Logging.AddLoggingInterceptors` gains three overloads with no optional parameters: `(logger)`, `(logger, level)` and `(logger, excludedParameterNames)`, matching the explicit-overload style of the core package. (#293)
+- `Wolfgang.Extensions.Logging.Data` now ships a `net11.0` build (trimmable and AOT-compatible like `net10.0`), and the repository builds with the .NET 11 SDK. (#366)
+
+### Fixed
+
+- The anonymous-object `LogCommandText` overloads now log the entries of an `ExpandoObject` (`IDictionary<string, object>`) or a non-generic `IDictionary` such as `Dictionary<string, string>`, with excluded keys redacted, instead of the collection's own properties (`Count`, `Keys`, ...) or nothing. (#460)
+- The three-argument `EntityFramework6Logging.AddLoggingInterceptors(logger, excludedParameterNames, level)` overload no longer declares default values. They never took effect: every call that leaves an argument out binds to one of the `(logger)`, `(logger, level)` or `(logger, excludedParameterNames)` overloads. Compiled callers are unaffected, and calls that compile today bind to the same overload (InspectCode S3427, code-scanning alerts 342-344). (#412)
+- `LogCommandText` and `LogDbCommand` now render parameter values with the invariant culture, so a `double`, `decimal` or `DateTime` value logs the same text on every host regardless of its current culture. (#294)
+- `LogDbConnection` now logs a `null` server version when the provider's `ServerVersion` throws `NotSupportedException`, `NotImplementedException` or a `DbException` (not only `InvalidOperationException`), and the anonymous-object `LogCommandText` overloads render a property whose getter throws as `<error: ExceptionType>` instead of throwing `TargetInvocationException`. (#470)
+- The anonymous-object `LogCommandText` overloads now check `ILogger.IsEnabled` before reflecting over the parameter object, so a disabled level no longer reads its properties or allocates (about 240 bytes per call before). (#459)
+- The NuGet packages no longer ask you to accept their MIT licence when you install them. (#334)
+- `LogDbCommand` now logs every unnamed (positional `?`) parameter, keyed by its 1-based position (`?1`, `?2`, ...), instead of collapsing them into one unlabelled entry holding only the last value. (#458)
+- `LogDbConnection` now removes every connection-string key whose name contains `password`, `pwd`, `secret`, `token`, `private_key`, `privatekey`, `accesskey`, `accountkey`, `passcode` or `passphrase` (for example `HexPassword`, `SSL Password`, `private_key_pwd`, `AccountKey`), not just `Password` and `Pwd`. (#457)
+- `LogDbConnection` no longer throws `ArgumentException` when the connection string does not conform to the generic `key=value;` grammar; it logs the placeholder `<unparseable connection string redacted>` instead of the raw string. (#295)
+
+### Internal
+
+- The ReSharper `CheckNamespace` suppression on the `System.Diagnostics.CodeAnalysis` trim-annotation polyfill now sits directly above the namespace it applies to; no code or API change. (#240)
+- The EF6 command interceptor materializes the excluded parameter names once, so a lazy sequence passed to `AddLoggingInterceptors` is no longer re-evaluated for every command. (#307)
+- The excluded-parameter-name filter in `DbCommandLoggerExtensions` uses a LINQ `Where` instead of an `if` inside the loop (InspectCode S3267); behaviour is unchanged. (#452)
+- Multi-target projects no longer use implicit or global usings; every source file declares the `using` directives it needs on every target framework. (#256)
+- Both packages now depend on `Microsoft.Extensions.Logging.Abstractions` 11.0.0 (0.3.1 shipped with 10.0.11), on every target framework including `net462`, `netstandard2.0` and `netstandard2.1`. `Microsoft.Extensions.Logging` and `Microsoft.Data.Sqlite` moved too, but only as test and benchmark dependencies. (#474)
+- Project files no longer override the repository `LangVersion` policy (`latestMajor`), and the core package gains `PackageTags` and a `Description` that names only the APIs it ships. (#306)
+- Connection-string redaction reads the builder keys with `OfType<string>()` instead of a cast in the loop (InspectCode PossibleNullReferenceException); behaviour is unchanged. (#487)
+- The `net462` build of `Wolfgang.Extensions.Logging.Data` no longer references `Microsoft.NETFramework.ReferenceAssemblies` itself; the repository-wide build configuration supplies it for every .NET Framework target. (#320)
+- `LogCommandText` and `LogDbCommand` allocate less when the logger is enabled: no exclusion set is built when nothing is excluded, excluded names are matched in place instead of copying each parameter name, and `LogDbCommand` no longer repeats its argument checks. (#318)
+- The secret-key check in `DbConnectionLoggerExtensions` uses LINQ `Any` instead of a loop with an early return (InspectCode S3267); behaviour is unchanged. (#486)
+- Mark the two equivalent mutants in connection-logging so the mutation score reflects only mutants a test can kill. (#255)
+- Run the unit test suite as a Native AOT executable (Tests.Aot) so trimming and AOT regressions in the library are caught by the tests themselves. (#421)
+- The `System.Diagnostics.CodeAnalysis` trim-annotation polyfill now uses a file-scoped namespace, so the ReSharper `CheckNamespace` suppression above it also applies when InspectCode runs on Linux; no code or API change. (#240)
+
 ## [0.3.1] - 2026-08-21
 
 Both packages get this release. `Wolfgang.Extensions.Logging.Data` moves to
@@ -220,7 +263,8 @@ Initial release.
 - Multi-targeting: `net462`, `netstandard2.0`, `netstandard2.1`,
   `net10.0`.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/Extensions-Logging-Data/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/Extensions-Logging-Data/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Chris-Wolfgang/Extensions-Logging-Data/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Chris-Wolfgang/Extensions-Logging-Data/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Chris-Wolfgang/Extensions-Logging-Data/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Chris-Wolfgang/Extensions-Logging-Data/compare/v0.1.1...v0.2.0
