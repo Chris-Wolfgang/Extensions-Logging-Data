@@ -18,7 +18,7 @@
 		     the newest published version after every release — that's the
 		     "post-deploy baseline bump PR" step in the per-repo release flow. -->
 		<EnablePackageValidation>true</EnablePackageValidation>
-		<PackageValidationBaselineVersion>0.3.1</PackageValidationBaselineVersion>
+		<PackageValidationBaselineVersion>0.4.0</PackageValidationBaselineVersion>
 		<Title>$(AssemblyName)</Title>
 		<Description>Extension methods for ILogger and ILogger&lt;T&gt; that log a DbConnection, a DbCommand, or command text with its parameters, with built-in secret redaction (passwords in connection strings, configurable parameter values).</Description>
 		<PackageTags>logging;ilogger;dbconnection;dbcommand;ado.net;redaction;structured-logging</PackageTags>
