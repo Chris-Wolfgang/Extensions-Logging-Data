@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796665516799,
+  "lastUpdate": 1796700578204,
   "repoUrl": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data",
   "entries": {
     "BenchmarkDotNet": [
@@ -2844,6 +2844,90 @@ window.BENCHMARK_DATA = {
             "value": 3084.7062492370605,
             "unit": "ns",
             "range": "± 8.474114955244689"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2605e07429949d350cb4dd8d8a0000df74bd4ba8",
+          "message": "chore(pack): advance PackageValidation baseline to 0.3.0/0.4.0 (#500)\n\nThe release is on nuget.org, so the next release validates its API surface\nagainst what actually shipped.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T22:23:14-05:00",
+          "tree_id": "4ca2ea7b441c2bbb1d88e35879f33d1f2ce793c0",
+          "url": "https://github.com/Chris-Wolfgang/Extensions-Logging-Data/commit/2605e07429949d350cb4dd8d8a0000df74bd4ba8"
+        },
+        "date": 1796700575360,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger",
+            "value": 247.52961778640747,
+            "unit": "ns",
+            "range": "± 4.260553932837402"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_EnabledLogger_NoExclusions",
+            "value": 204.7547628879547,
+            "unit": "ns",
+            "range": "± 8.380182966334225"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger",
+            "value": 353.1623452504476,
+            "unit": "ns",
+            "range": "± 2.781683179582201"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.LogDbCommand_EnabledLogger_NoExclusions",
+            "value": 283.1600052515666,
+            "unit": "ns",
+            "range": "± 2.378321671812438"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_EnabledLogger",
+            "value": 346.9135290781657,
+            "unit": "ns",
+            "range": "± 2.551236331454246"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.Dictionary_DisabledLogger_FastPath",
+            "value": 0.0038945631434520087,
+            "unit": "ns",
+            "range": "± 0.0035439494762507925"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbCommandLoggerExtensionsBenchmarks.AnonymousObject_DisabledLogger_FastPath",
+            "value": 0,
+            "unit": "ns",
+            "range": "± 0"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_DisabledLogger_FastPath",
+            "value": 0,
+            "unit": "ns",
+            "range": "± 0"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_FullWork",
+            "value": 2524.6524403889975,
+            "unit": "ns",
+            "range": "± 8.626036971454527"
+          },
+          {
+            "name": "Wolfgang.Extensions.Logging.Data.Benchmarks.DbConnectionLoggerExtensionsBenchmarks.LogDbConnection_EnabledLogger_ExplicitDebugLevel",
+            "value": 2531.3854649861655,
+            "unit": "ns",
+            "range": "± 7.40672187854592"
           }
         ]
       }
