@@ -14,7 +14,7 @@
          those slots stay on 17.13.0. The exact [x] pin keeps Dependabot from moving it; it
          ignores allowedVersions, which is not a NuGet attribute. -->
     <PackageReference Include="Microsoft.NET.Test.Sdk" Condition="'$(TargetFramework)' == 'net5.0' or '$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == 'net7.0'" Version="[17.13.0]" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Condition="!('$(TargetFramework)' == 'net5.0' or '$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == 'net7.0')" Version="18.12.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Condition="!('$(TargetFramework)' == 'net5.0' or '$(TargetFramework)' == 'net6.0' or '$(TargetFramework)' == 'net7.0')" Version="18.13.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <!-- xunit.runner.visualstudio, split by target-framework slot: 4.x on net8.0+ (it runs
          xunit v2 tests); 2.8.2 capped below 3.0 on the older slots, because runner 3.x drops
